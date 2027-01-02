@@ -6,6 +6,7 @@ import { glyph } from './glyph.js'
 import { searchField } from './menu-search.js'
 import { actionData, spin, typedOf } from './spinner.js'
 import { dragged } from './held-key.js'
+import { labels } from './labels.js'
 
 /** ms a typed word is kept, the pointer may travel to a submenu, and a closing menu waits for its fade. */
 const WORD = 600, AIM = 300, FADE = 250
@@ -28,6 +29,25 @@ function matching(entries, text) {
     else if (has(x)) out.push(x)
   }
   if (out.at(-1)?.kind === 'separator') out.pop()
+  return out
+}
+
+/**
+ * A menu with a search field draws at most `most` items, and a line that says how many more there are: the rest are found by
+ * typing. So a menu of all sites opens as fast as one of ten.
+ */
+function first(entries, most, more) {
+  let count = 0
+  for (const x of entries) count += x.kind === 'group' ? x.items.length : x.kind === 'separator' || x.kind === 'note' || x.kind === 'head' ? 0 : 1
+  if (count <= most) return entries
+  const out = []
+  let room = most
+  for (const x of entries) {
+    if (room <= 0) break
+    if (x.kind === 'group') { out.push(x.items.length > room ? { ...x, items: x.items.slice(0, room) } : x); room -= x.items.length }
+    else { out.push(x); if (x.kind !== 'separator' && x.kind !== 'note' && x.kind !== 'head') room-- }
+  }
+  out.push({ kind: 'note', label: (more || labels().moreRows)(count - most) })
   return out
 }
 
@@ -692,7 +712,8 @@ export function view(p, h, self) {
     e.levels.length = 0
     for (let d = 0; ; d++) {
       const search = (e.opts[d] = o).search, text = e.query[d] || ''
-      const entries = text && search && !search.onSearch ? matching(search.catalog ?? o.items, text) : o.items
+      const found = text && search && !search.onSearch ? matching(search.catalog ?? o.items, text) : o.items
+      const entries = search && search.most !== Infinity ? first(found, search.most ?? 200, search.more) : found
       const rows = Object.assign([], { line: [], aside: [], pin: [] })
       kids.push(surface(h, self, m, entries, d, rows, label, busy, key, o.ground))
       e.levels.push(rows)

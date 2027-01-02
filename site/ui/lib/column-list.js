@@ -5,6 +5,7 @@ import { actionButton, held, typedOf } from './action-bar.js'
 import { dom } from './core.js'
 import { glyph } from './glyph.js'
 import { labelsFor } from './labels.js'
+import { many } from './many.js'
 import { view as footView } from './list-foot.js'
 import { inside } from './rows.js'
 import { actionData, cls, spin } from './spinner.js'
@@ -475,6 +476,7 @@ function view(given, h, self) {
   const e = self.e, p = shaped(given)
   e.sync(p, h)
   const { words, virtual } = e, count = p.onSelect ? e.amount() : 0, all = !!p.onSelect && e.every(), bare = !p.rows.length
+  if (!virtual) many('columnList', p.rows.length, 'virtualColumnList')
   const state = p.error != null && p.error !== '' ? 'error' : bare && !p.loading ? 'empty' : undefined
   const wide = p.actionsColumn?.width ?? 96, auto = !virtual && (wide === 'auto' || p.columns.some(column => column.width === 'auto'))
   const side = !!virtual && !!p.sideways, parts = side ? p.columns.map((column, i) => wideTrack(column.width, !i)) : null

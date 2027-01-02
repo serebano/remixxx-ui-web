@@ -2,7 +2,7 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { runs } from "./chart-samples.js";
+import { runs, thin } from "./chart-samples.js";
 import { intervals, hours } from "./chart-intervals.js";
 import { react } from "./core.js";
 import { bars, cells, figure, ranges, steps } from "./chart-plots.js";
@@ -56,7 +56,7 @@ function trace(points) {
 }
 function areas(s, scaleX, scaleY, color, id, connect, smooth = true, partialIndex, overlay = false, cap) {
     const { groups, tail } = runs(s.values, partialIndex, connect);
-    const pointsAt = (indices) => indices.map(i => [scaleX(i), scaleY(s.values[i])]);
+    const pointsAt = (indices) => thin(indices.map((i) => [scaleX(i), scaleY(s.values[i])]));
     const straight = (points) => "M" + points.map(p => p.map(round).join(" ")).join("L");
     const base = round(scaleY(0));
     return _jsxs("g", { "data-series": s.label, children: [!overlay && _jsx("defs", { children: _jsxs("linearGradient", { id: id, x1: "0", y1: "0", x2: "0", y2: "1", children: [_jsx("stop", { offset: "0%", stopColor: color, stopOpacity: s.opacity ?? .35 }), _jsx("stop", { offset: "100%", stopColor: color, stopOpacity: s.opacity ?? 0 })] }) }), groups.map((indices, i) => {

@@ -156,6 +156,8 @@ export interface Labels {
   timeInvalid(example: string): string
   /** Name of the button of the column an item list is sorted by. @default (name, order) => 'Name, ascending' */
   sortedBy(name: string, order: 'ascending' | 'descending'): string
+  /** Under the items of a menu with a search field that holds more than it draws. */
+  moreRows(count: number): string
   /**
    * The state word of a step. @default { done: 'Done', ok: 'OK', running: 'In progress', waiting: 'Waiting',
    * failed: 'Failed', missing: 'Missing', skipped: 'Not run', stopped: 'Stopped', planned: 'Planned' }

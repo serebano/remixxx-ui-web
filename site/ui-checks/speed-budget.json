@@ -1,0 +1,16 @@
+{
+  "virtualColumnList 100": { "first": 100, "changeWork": 16, "sortWork": 16, "frameMax": 34, "nodes": 1000, "restLayouts": 0 },
+  "virtualColumnList 1000": { "first": 100, "changeWork": 16, "sortWork": 16, "frameMax": 34, "nodes": 1000, "restLayouts": 0 },
+  "virtualColumnList 50000": { "first": 100, "changeWork": 16, "sortWork": 50, "frameMax": 34, "nodes": 1000, "restLayouts": 0 },
+  "menu 100": { "first": 100, "changeWork": 16, "nodes": 1000, "restLayouts": 0 },
+  "menu 1000": { "first": 100, "changeWork": 16, "nodes": 1000, "restLayouts": 0 },
+  "menu 50000": { "first": 100, "changeWork": 16, "nodes": 1000, "restLayouts": 0 },
+  "chart 100": { "first": 100, "nodes": 1000, "restLayouts": 0 },
+  "chart 50000": { "first": 100, "nodes": 1000, "restLayouts": 0 },
+  "logList 100": { "first": 100, "changeWork": 16, "frameMax": 34, "nodes": 1000, "restLayouts": 0 },
+  "logList 50000": { "first": 100, "changeWork": 16, "frameMax": 34, "nodes": 1000, "restLayouts": 0 },
+  "columnList 100": { "first": 100, "changeWork": 16, "sortWork": 16, "restLayouts": 0 },
+  "itemList 100": { "first": 100, "changeWork": 16, "restLayouts": 0 },
+  "navList 100": { "first": 100, "restLayouts": 0 },
+  "dataTable 100": { "first": 100, "restLayouts": 0 }
+}

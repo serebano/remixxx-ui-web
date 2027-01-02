@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { runs } from "./chart-samples.js";
+import { runs, thin } from "./chart-samples.js";
 import { intervals, hours, type Intervals } from "./chart-intervals.js";
 import { react } from "./core.js";
 import { bars, cells, figure, ranges, steps, type BarListProps, type FunnelProps, type HeatmapProps, type HistogramProps } from "./chart-plots.js";
@@ -113,7 +113,7 @@ function trace(points: Point[]) {
 function areas(s: ChartSeries, scaleX: (i: number) => number, scaleY: (v: number) => number,
   color: string, id: string, connect: boolean, smooth = true, partialIndex?: number, overlay = false, cap?: "round" | "butt") {
   const { groups, tail } = runs(s.values, partialIndex, connect);
-  const pointsAt = (indices: number[]): Point[] => indices.map(i => [scaleX(i), scaleY(s.values[i]!)]);
+  const pointsAt = (indices: number[]): Point[] => thin(indices.map((i): Point => [scaleX(i), scaleY(s.values[i]!)]));
   const straight = (points: Point[]) => "M" + points.map(p => p.map(round).join(" ")).join("L");
   const base = round(scaleY(0));
   return <g key={id} data-series={s.label}>

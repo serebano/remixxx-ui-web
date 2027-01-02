@@ -1,6 +1,6 @@
 # Remixxx UI
 
-Version 2.154.0 · build 236 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
+Version 2.155.0 · build 237 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
 
 A browser library with native DOM elements, ES modules, TypeScript declarations and system fonts. The DOM entries have no runtime dependencies, telemetry, accounts or network clients. Only the React entries require React 19.
 
@@ -21,7 +21,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.154.0.tgz](https://ui.remi.xxx/remixxx-ui-2.154.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.155.0.tgz](https://ui.remi.xxx/remixxx-ui-2.155.0.tgz).
 <!-- install:end -->
 
 The same file can be downloaded from [the explorer](https://ui.remi.xxx/#changelog) and installed from disk.
@@ -588,7 +588,7 @@ All values are custom properties in `tokens.css`. Override them on the `rx2` ele
 
 ## What an app ships
 
-Sizes of 2.154.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
+Sizes of 2.155.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
 
 | The app imports | Size |
 |---|---|
@@ -1009,6 +1009,12 @@ Import from `@remixxx/ui/react`. Put the controls inside an `rx2` container with
 - Keep `isOpen` and `onOpenChange` on `Dropdown`. Add `DropdownTrigger`, a labelled `DropdownPopover` and `DropdownItem` children. Optional `DropdownGroup` and `DropdownDivider` organize the menu. Give each choice in a single-selection group a boolean `selected` prop.
 - Set `isOpen`, `onOpenChange` and an accessible label on `Drawer`. Use `placement="start"` or `"end"`. Put the title in `DrawerHeader` and scrollable content in `DrawerBody`. Keep nested dialogs within that content.
 - Mount one `Toaster` per document. Use `toast.info`, `toast.success`, `toast.error` and `toast.dismiss`. Reuse an ID to update the current notice. For a persistent message, set `duration` to `Infinity` and keep dismissal available.
+- Fast with any number of rows: a press shows its content in under 100 ms with fifty thousand rows as with ten.
+  - Draw only what is in view: `virtualColumnList`, `virtualList` and `logList` hold the same number of elements for a hundred rows and for fifty thousand. `columnList`, `itemList`, `navList` and `dataTable` draw every row and are made for up to 500 (`limits.rows` of `@remixxx/ui/many`); above that they warn once in the console of a development page and name the part to use.
+  - Read rows in pieces with `pagedRows` of `@remixxx/ui/paged`: `{ total, pageSize: 100, load(page) }` gives an array as long as the whole, so the scroll bar is steady and a piece that arrives takes the place kept for it. Pass `rows` to the list and `need` as its `onRangeChange`; after another order or filter call `reset()`. Search, filter and sort belong to the source of the rows, over the whole, never to the piece in the page.
+  - A menu with a search field draws at most `search.most` items (200) and says how many more there are; typing looks through all. A list of things in a menu is rows with a `glyph`, the name, a quiet `hint` under it, `checked` for the chosen one, in groups, with `search` from about eight rows on. A long `detail` or `shortcut` at the end of a row shortens first and is gone before the name loses a letter.
+  - A line chart draws at most four points for each pixel of its width (`thin` of `@remixxx/ui/chart-samples`), and the table of a series longer than 500 is made when it is opened.
+  - `PLAYWRIGHT_PATH=<playwright-core> node site/ui-checks/speed.mjs --check` measures the parts in Chrome with 100, 1,000 and 50,000 rows (first drawing, one changed row, a new order, frames while scrolling, elements, memory, layouts at rest) against `speed-budget.json`. `site/ui-speed.test.mjs` holds what needs no browser.
 - Nothing drawn moves: a loading sign or a late answer never moves what is already on screen. A sign stands in room that is kept for it or over the content, rows on their way are as high as the rows to come, and a button keeps its words in place while it works. `node site/ui-checks/no-shift.mjs` puts parts of the library through such a change in Chrome and fails on any layout shift the browser reports; add a case there with every part that waits.
 - One loading sign: `Spinner` (the mark of the library) is the only sign of waiting without a measure, one per area, in its middle. For a page or an area use `Loading` from `@remixxx/ui/react` (`loading(label)` in the plain form) or `spinner({ label, area: true })`: the mark is 32 px and stands in the middle of the space it is given, with its label spoken. Beside words the mark stays small (12 to 17 px). Show nothing for work under 300 ms, and keep the old content on a refresh. A progress bar is for work with a real number; without a value `progress` and the wizard draw the mark in its place. `Skeleton` and `SkeletonText` remain for other products and are not for Remixxx surfaces.
 - `SkeletonText` is a labelled loading region. Pair a `StatusDot` with visible text or an accessible label. `Kbd` displays a shortcut. `useScrollFade` and `ScrollFade` mark the edge of a scrolled panel.

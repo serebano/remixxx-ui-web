@@ -4,7 +4,7 @@
 
 Build desktop-style web interfaces in plain JavaScript or React 19. Remixxx UI gives frontend developers and design-system teams matching controls, CSS tokens and TypeScript declarations. Try a segmented control, a searchable menu or a virtual list in the explorer, then bring the parts you need into your project.
 
-The DOM components run in the browser with no runtime dependencies. Your app owns the data, event handlers and permissions. You can use the library without a Remixxx account, backend or CDN.
+The DOM components run in the browser with no runtime dependencies. Your app owns the data, event handlers and permissions. You can use the library without a Remixxx account, backend or CDN. The Remixxx app for the Mac is built with it: every part of its interface comes from this package.
 
 ## Use Remixxx UI with any coding agent
 
@@ -33,7 +33,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.154.0.tgz](https://ui.remi.xxx/remixxx-ui-2.154.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.155.0.tgz](https://ui.remi.xxx/remixxx-ui-2.155.0.tgz).
 <!-- install:end -->
 
 For plain HTML without a build tool, serve the [example](examples/index.html) from this checkout. An import map resolves the package name to the local files.
@@ -113,7 +113,7 @@ The build creates a static explorer in `dist/`. See [Contributing](CONTRIBUTING.
 
 ## Documentation and publication
 
-Read [AGENTS.md](AGENTS.md) for integration guidance. The hosted site provides a [short index](https://ui.remi.xxx/llms.txt) and [full documentation](https://ui.remi.xxx/llms-full.txt) in plain text. The [Pages workflow](.github/workflows/pages.yml) checks pull requests and publishes the verified site after a push to `main`. Compare the [deployment record](https://ui.remi.xxx/provenance.json) with the [file manifest](https://ui.remi.xxx/manifest.json) to identify the deployed commit and its file hashes.
+Read [AGENTS.md](AGENTS.md) for integration guidance. The hosted site provides a [short index](https://ui.remi.xxx/llms.txt) and [full documentation](https://ui.remi.xxx/llms-full.txt) in plain text. A release is a pull request with a new version: the [Pages workflow](.github/workflows/pages.yml) runs the checks on it, and after the merge to `main` it runs them again, publishes the site to [ui.remi.xxx](https://ui.remi.xxx/) and then the same package to the [npm registry](https://www.npmjs.com/package/@remixxx/ui) by trusted publishing, and compares the two. Each version lists what changed in the [changelog](https://ui.remi.xxx/#changelog), which [latest.json](https://ui.remi.xxx/latest.json) also gives to programs. Compare the [deployment record](https://ui.remi.xxx/provenance.json) with the [file manifest](https://ui.remi.xxx/manifest.json) to identify the deployed commit and its file hashes.
 
 ## License
 

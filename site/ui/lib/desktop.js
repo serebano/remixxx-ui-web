@@ -1,6 +1,7 @@
 // Small DOM controls for the shared application surfaces. All effects belong to the host.
 import { icon, button, field, segmented, select, panel, disclosure } from './index.js'
 import { locale } from './labels.js'
+import { many } from './many.js'
 import { tooltip } from './tooltip.js'
 import { tableKeys } from './table-keys.js'
 
@@ -127,6 +128,7 @@ export function skeleton(label, rows = 3, { picture = false, layout } = {}) {
 /** A column is its name, or `{ label, width, spoken }`: a CSS width, and `spoken` for a narrow column of buttons whose name is only read out. `onSort: false`: no sort buttons. */
 export function dataTable(label, columns, rows, onSort, { grid = false } = {}) {
   if (!columns.length || rows.some(row => row.length !== columns.length)) throw new RangeError('Match each row to the column count')
+  many('dataTable', rows.length, 'virtualColumnList')
   const table = named(element('table', 'rd-table'), label)
   const head = table.createTHead().insertRow(), body = table.createTBody()
   let collator

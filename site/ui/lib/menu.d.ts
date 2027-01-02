@@ -170,6 +170,14 @@ export interface MenuSearch {
   /** The words announced for the number of items left, after every change of the text, as '3 results'. */
   count?: (items: number) => string
   /**
+   * The most items drawn. A menu that holds more draws the first ones and a quiet line that says how many more there are;
+   * typing looks through all of them. So a menu of fifty thousand things opens as fast as one of ten. Infinity draws all.
+   * @default 200
+   */
+  most?: number
+  /** The line under the items when there are more than are drawn. @default the word `moreRows`: '49,800 more. Search to find them.' */
+  more?: (left: number) => string
+  /**
    * false: no line under the field, and the list begins 4 higher, as a list of languages in the settings.
    * 'flush': no line, and the list begins right under the field, as a short list of files. @default true
    */

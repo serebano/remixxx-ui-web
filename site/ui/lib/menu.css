@@ -123,6 +123,9 @@
   line-height: 1;
 }
 .ui-menu-keys, .ui-menu-detail { flex: none; color: var(--ui-tertiary); white-space: nowrap }
+/* The name keeps its room: what stands at the end shortens first, and is gone before the name loses a letter. */
+.ui-menu-keys, .ui-menu-detail { flex: 0 1000 auto; overflow: hidden; text-overflow: ellipsis }
+.ui-menu-detail { min-inline-size: 0 }
 /* One letter stands in the middle of the box a check mark or a chevron has. */
 .ui-menu-keys { min-inline-size: var(--ui-icon); text-align: center }
 /* The keys on a capsule of 16, as in a menu whose items are commands to learn. */
