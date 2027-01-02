@@ -78,6 +78,8 @@
 .rx2 .ui-agent-meter > :first-child { flex-wrap: wrap }
 .rx2 .ui-agent-meter svg { vertical-align: middle; margin-inline-end: 4px }
 .rx2 .ui-agent-facts .ui-agent-bar { width: 40px; height: 4px; flex: none }
+/* The room of the longest reading, so that one that comes late, or grows, moves nothing beside it. */
+.rx2 .ui-agent-percent { flex: none; min-inline-size: 5ch; text-align: end; font-variant-numeric: tabular-nums }
 .rx2 .ui-agent-bar { display: block; height: var(--rx-meter-size, 6px); border-radius: 3px; background: color-mix(in srgb, var(--rx-text) 14%, transparent) }
 .rx2 .ui-agent-bar i { display: block; height: 100%; border-radius: inherit; background: var(--agent-level, var(--rx-muted)) }
 .rx2 :is(.ui-agent-meter, .ui-agent-fact)[data-level] { --agent-level: var(--rx-danger) }

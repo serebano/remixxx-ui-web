@@ -1093,15 +1093,18 @@ export default function SearchButton({ onSearch }: { onSearch(): void }) {
       views.addEventListener('click', event => { if (!event.detail) settings.update({ anchor: views }) })
       // A long list to choose one from, with a search field and no line under it.
       let language = 'English'
-      const languages = () => ['English', 'French', 'German', 'Italian', 'Portuguese', 'Romanian', 'Spanish', 'Turkish'].map(name => ({ id: name, label: name, checked: name === language }))
+      const languages = () => ['English', 'French', 'German', 'Italian', 'Portuguese', 'Romanian', 'Spanish', 'Turkish'].map(name => ({ id: name, label: name, title: name + ', for the whole app', checked: name === language }))
       const list = menu({
         label: 'Language',
         width: 240,
         maxHeight: 230,
         search: { placeholder: 'Search languages', empty: 'No language found', line: false },
         items: [{ kind: 'group', select: 'one', items: languages() }],
+        // The foot stays in view while the languages scroll, and a search never hides it.
+        foot: [{ id: 'add-language', label: 'Add a language…', glyph: 'plus' }],
         anchor: null,
         onSelect(id) {
+          if (id === 'add-language') return list.update({ anchor: null })
           language = id
           tongue.textContent = 'Language: ' + id
           list.update({ anchor: null, items: [{ kind: 'group', select: 'one', items: languages() }] })

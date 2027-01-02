@@ -1,5 +1,30 @@
 export const releases = [
   {
+    "version": "2.159.0",
+    "build": 241,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "composer",
+        "component": "AgentField",
+        "summary": "The context is always the same button: the word, a bar, the percent and an arrow, as high as the model button, also without a reading (Context —), for local models and when there is no size to choose. The percent has a room of its own, so a reading that comes late moves nothing, and in a narrow field the word leaves first. Its menu always opens: the amounts in tokens with the bar, then the sizes with the current one ticked. With nothing to choose it shows context_note of the source, or says that the source sets the size itself (label contextFixed), and when another model has a larger context a row opens the models (labels contextByModel, chooseModel). Consumers: a fact that was a span with role img is now a button with a menu."
+      },
+      {
+        "kind": "updated",
+        "page": "menus",
+        "component": "Menu",
+        "summary": "foot: items that stay in view at the end while the others scroll, as Open a folder… under a long list. They are the last items for the keys, a search never hides or counts them, and a row the keys reach is shown whole above them. An item takes title, the whole of a label that may be cut, as a path. Both also in a submenu."
+      },
+      {
+        "kind": "updated",
+        "page": "collections",
+        "component": "Tree",
+        "summary": "The name keeps at least two fifths of its line: the words beside it give way too and are cut with an ellipsis. Before, the name shrank to nothing and the words beside it never did. The same for the time and counts of a tool row of Thread, the detail of a job in ResourceCards and the reading of CapacityCards."
+      }
+    ]
+  },
+  {
     "version": "2.158.0",
     "build": 240,
     "date": "2027-01-02",

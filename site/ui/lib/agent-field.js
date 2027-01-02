@@ -47,15 +47,14 @@ function ring(p, h, self) {
 }
 
 function contextFact(s, p, h, self) {
-  const { selectable, tip, words, value } = contextReading(s, p)
-  const attrs = selectable ? trigger(self, 'context', tip) : {
-    key: 'context', className: 'ui-agent-fact', 'data-fact': 'context', role: 'img', tabIndex: 0, 'aria-label': tip,
-  }
-  return h(selectable ? 'button' : 'span', { ...attrs, 'data-summary': tip, 'data-level': level(value) || undefined },
-    selectable && h('span', { 'data-leave': 5 }, text(p, 'context')),
-    value != null && meterTrack(h, value, { 'aria-hidden': 'true' }),
-    h('span', { 'data-leave': value == null ? undefined : 7 }, words),
-    selectable && glyph(h, 'chevronDown', 16))
+  // Always the same button, with or without a reading and with or without sizes to choose: the word, the bar, the percent
+  // and the arrow. The percent has a room of its own, so a reading that comes late moves nothing; the word leaves first.
+  const { tip, words, value } = contextReading(s, p)
+  return h('button', { ...trigger(self, 'context', tip), 'data-summary': tip, 'data-level': level(value) || undefined },
+    h('span', { 'data-leave': 5 }, text(p, 'context')),
+    meterTrack(h, value ?? 0, { 'aria-hidden': 'true', 'data-empty': value == null ? '' : undefined }),
+    h('span', { className: 'ui-agent-percent' }, words),
+    glyph(h, 'chevronDown', 16))
 }
 
 function ringView(p, h, self) {

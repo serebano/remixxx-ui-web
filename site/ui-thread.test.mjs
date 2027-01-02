@@ -287,7 +287,7 @@ test('thread: messages, parts and tool calls are matched by ID, and what is equa
   assert.equal(row.getAttribute('data-state'), 'done')
   assert.equal(byClass(row, 'ui-tool-meta')[0].textContent, '0.4 s')
   // The meta ends every row on one line: the arrow of a row that opens stands before it.
-  assert.ok(readFileSync(new URL('./ui/lib/thread.css', import.meta.url), 'utf8').includes('.ui-tool-meta { flex: none; order: 1; margin-inline-start: auto; line-height: 21px }'))
+  assert.ok(readFileSync(new URL('./ui/lib/thread.css', import.meta.url), 'utf8').includes('; order: 1; margin-inline-start: auto; line-height: 21px }'))
   assert.equal(byClass(chat, 'ui-tool')[0], before.find(el => el.getAttribute('class') === 'ui-tool'), 'the tool call that did not change was not touched')
   assert.deepEqual(t.articles().map(el => el.getAttribute('data-id')), ['m1', 'm2', 'm3'])
   assert.equal(cards.a.parentNode.getAttribute('class'), 'ui-thread-content', 'content from the host is moved in, not copied')

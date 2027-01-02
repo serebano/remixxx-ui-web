@@ -403,7 +403,8 @@
 .ui-tool-text, .ui-tool-hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .ui-tool-hint, .ui-tool-meta { font: var(--ui-small) }
 /* The time and the counts end on one line in every row: the arrow of a row that opens stands after its words, before them. */
-.ui-tool-meta { flex: none; order: 1; margin-inline-start: auto; line-height: 21px }
+/* The words of the row keep at least two fifths of it: the time and the counts give way too. */
+.ui-tool-meta { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; order: 1; margin-inline-start: auto; line-height: 21px }
 .ui-tool[data-state=error] .ui-tool-hint { color: var(--rx-danger) }
 .ui-tool-file { text-decoration: underline dotted 1px; text-underline-offset: 2.5px }
 .ui-tool-text > .ui-diff-counts { display: inline; color: var(--ui-count) }

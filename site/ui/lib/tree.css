@@ -49,9 +49,10 @@
 .ui-tree-label { display: flex; min-inline-size: 0; white-space: pre }
 .ui-tree-label > :first-child { overflow: clip; overflow-clip-margin: 2px; text-overflow: ellipsis; min-inline-size: 0 }
 .ui-tree-label > :first-child:not(:only-child) { flex: 0 1 auto }
-.ui-tree-label > :last-child:not(:only-child) { flex: none }
+/* The name keeps at least two fifths of its line: the words beside it give way too, and are cut with an ellipsis. */
+.ui-tree-label > :last-child:not(:only-child) { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 60%; overflow: clip; text-overflow: ellipsis }
 .ui-tree-hint { overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 16px; color: var(--ui-secondary); padding-block-end: 4px }
-.ui-tree-meta { flex: none; margin-inline-start: 8px; color: var(--ui-secondary); font-size: 12px }
+.ui-tree-meta { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-inline-start: 8px; color: var(--ui-secondary); font-size: 12px }
 /* A changed file: its name, its count and a box with the sign, on a trace of the accent. */
 .ui-tree .ui-virtual-row:not([aria-selected=true]) > .ui-tree-cell[data-change] { background: var(--ui-tree-changed) }
 .ui-tree-cell[data-change=added] { --ui-tree-change: var(--ui-add) }
