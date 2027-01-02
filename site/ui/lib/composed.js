@@ -9,12 +9,16 @@ export const composing = event => (event.nativeEvent ?? event).isComposing === t
  * event that ends a composition; never both for the same text, whichever of the two the browser sends last.
  */
 export function composed(report) {
-  let sent, during = false
+  let sent, during = false, dropped = false
   const text = event => (event.currentTarget ?? event.target).value
   return {
     /** True from the start of a composition to its end. */
     get during() { return during },
-    onCompositionStart() { during = true },
+    onCompositionStart() { during = true; dropped = false },
+    /** The field lost the focus without an end of the composition: the next text is an ordinary one. */
+    onBlur() { during = false },
+    /** The host replaced or cleared the text during a composition: its late end reports nothing. */
+    drop() { if (during) dropped = true; during = false; sent = undefined },
     onInput(event) {
       if (during || (event.nativeEvent ?? event).isComposing === true) return
       const now = text(event)
@@ -25,6 +29,7 @@ export function composed(report) {
     },
     onCompositionEnd(event) {
       during = false
+      if (dropped) { dropped = false; sent = text(event); return }
       sent = text(event)
       report(event)
     },

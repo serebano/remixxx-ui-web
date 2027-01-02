@@ -279,6 +279,47 @@ test('Select waits for the host, FilterSelect goes ahead, and an open list follo
   await it.leave()
 })
 
+test('Search: a composed text goes out once, at its end, and the field is never left stuck', { skip }, async () => {
+  const changes = [], sent = []
+  const props = value => ({ label: 'L', value, placeholder: '', clearLabel: 'Clear', onChange: v => changes.push(v), onSubmit: () => sent.push('send') })
+  const { $, host, render, leave } = await mount(h('div', null, h(R.Search, props('')), h('input', { className: 'other' })))
+  const again = value => render(h('div', null, h(R.Search, props(value)), h('input', { className: 'other' })))
+  const input = $('input[type=search]'), other = $('.other')
+  const compose = (el, kind) => act(() => el.dispatchEvent(new w.CompositionEvent(kind, { bubbles: true })))
+  const during = (el, value) => act(() => { el.value = value; el.dispatchEvent(new w.InputEvent('input', { bubbles: true, isComposing: true })) })
+  // Nothing on the way, one report at the end; the Enter that takes a candidate sends nothing.
+  await compose(input, 'compositionstart'); await during(input, 'n'); await during(input, 'ni'); await during(input, '你')
+  await press(input, 'Enter', { isComposing: true })
+  const key = new w.KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true, cancelable: true })
+  await act(() => input.dispatchEvent(key))
+  assert.deepEqual([changes, sent, key.defaultPrevented], [[], [], false])
+  await compose(input, 'compositionend')
+  assert.deepEqual(changes.splice(0), ['你'])
+  await type(input, '你'); assert.deepEqual(changes, [], 'the input some browsers send after the end is not a second report')
+  await type(input, '你好'); assert.deepEqual(changes.splice(0), ['你好'])
+  // A composition that ends in another field is not a search.
+  await again('你好')
+  await compose(other, 'compositionstart'); await during(other, 'secret'); await compose(other, 'compositionend')
+  assert.deepEqual(changes, [])
+  // The focus is lost and no end comes: the next ordinary text is reported.
+  await compose(input, 'compositionstart'); await during(input, '你好n')
+  await act(() => { input.focus(); input.blur() })
+  await type(input, 'next'); assert.deepEqual(changes.splice(0), ['next'])
+  // The same value from the host leaves a text that is composed alone; another value wins, and the late end reports nothing.
+  await again('next')
+  await compose(input, 'compositionstart'); await during(input, 'nextd')
+  await again('next'); assert.equal(input.value, 'nextd')
+  await again('replacement'); assert.equal(input.value, 'replacement')
+  await compose(input, 'compositionend')
+  assert.deepEqual([changes, input.value], [[], 'replacement'])
+  // Clear during a composition: empty at once, one report.
+  await compose(input, 'compositionstart'); await during(input, 'replacementx')
+  await click(host.querySelector('button'))
+  assert.deepEqual([changes.splice(0), input.value], [[''], ''])
+  await compose(input, 'compositionend'); assert.deepEqual(changes, [])
+  await leave()
+})
+
 test('text fields: letters stay until the host renders, Enter sends, Escape clears', { skip }, async () => {
   const seen = [], note = what => v => seen.push(v === undefined ? what : what + ' ' + v)
   for (const [name, more] of [['Field', {}], ['Search', { clearLabel: 'Clear' }]]) {

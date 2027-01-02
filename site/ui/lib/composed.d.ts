@@ -7,6 +7,10 @@ export interface Composed<E> {
   onCompositionStart(): void
   onInput(event: E): void
   onCompositionEnd(event: E): void
+  /** The field lost the focus without an end of the composition: the next text is an ordinary one. */
+  onBlur(): void
+  /** The host replaced or cleared the text during a composition: the late end of that composition reports nothing. */
+  drop(): void
 }
 
 /**

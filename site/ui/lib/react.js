@@ -232,10 +232,19 @@ export function FilterPills({ label, value, options, onChange }) {
 }
 // Text on screen is the reader's until the next render, which brings the value of the host. A caret stays where the text stays.
 function useText(value, held) {
-    const input = useRef(null);
-    // A text that is being composed is left alone: writing into the field would end the composition.
-    useLayoutEffect(() => { if (!held?.during && input.current.value !== value)
-        input.current.value = value; });
+    const input = useRef(null), last = useRef(value);
+    useLayoutEffect(() => {
+        const replaced = last.current !== value;
+        last.current = value;
+        // A text that is being composed is left alone, because writing into the field would end the composition. A value the host
+        // changed meanwhile wins over it, and the late end of that composition is not reported.
+        if (held?.during && !replaced)
+            return;
+        if (held?.during)
+            held.drop();
+        if (input.current.value !== value)
+            input.current.value = value;
+    });
     return input;
 }
 export function Search({ label, value, placeholder, onChange, className, isLoading, onSubmit, clearLabel, glyph }) {
@@ -244,7 +253,7 @@ export function Search({ label, value, placeholder, onChange, className, isLoadi
     // Nothing goes out while a text is composed, and its end goes out once.
     const typing = useMemo(() => composed(event => report.current(event.currentTarget.value)), []);
     const input = useText(value, typing);
-    return searchBox(createElement, { className: ("rd-search " + (className ?? "")).trim(), "aria-busy": isLoading }, glyph === false ? null : _jsx(Glyph, { name: "search", size: 16 }), _jsx("input", { ref: input, type: "search", "data-variant": "default", "data-component": "Field", "aria-label": label, placeholder: placeholder, defaultValue: value, onInput: typing.onInput, onCompositionStart: typing.onCompositionStart, onCompositionEnd: typing.onCompositionEnd, onKeyDown: event => {
+    return searchBox(createElement, { className: ("rd-search " + (className ?? "")).trim(), "aria-busy": isLoading }, glyph === false ? null : _jsx(Glyph, { name: "search", size: 16 }), _jsx("input", { ref: input, type: "search", "data-variant": "default", "data-component": "Field", "aria-label": label, placeholder: placeholder, defaultValue: value, onInput: typing.onInput, onCompositionStart: typing.onCompositionStart, onCompositionEnd: typing.onCompositionEnd, onBlur: typing.onBlur, onKeyDown: event => {
             if (composing(event) || event.defaultPrevented)
                 return;
             if (event.key === "Escape" && clearLabel && event.currentTarget.value) {
@@ -257,6 +266,10 @@ export function Search({ label, value, placeholder, onChange, className, isLoadi
                 onSubmit();
             }
         } }), clearLabel && value ? _jsx(Button, { glyph: "close", tone: "ghost", size: "small", className: "r-only", "aria-label": clearLabel, onMouseDown: event => event.preventDefault(), onClick: () => {
+            // Also in the middle of a composition: the field is empty at once, and the end of that composition reports nothing.
+            typing.drop();
+            if (input.current)
+                input.current.value = "";
             input.current?.focus();
             onChange("");
         } }) : null);
