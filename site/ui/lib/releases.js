@@ -1,5 +1,42 @@
 export const releases = [
   {
+    "version": "2.155.0",
+    "build": 237,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "menus",
+        "component": "Menu",
+        "summary": "A long detail or shortcut at the end of a row shortens first and is gone before the name loses a letter, so a name is never pushed away. With a search field a menu draws at most search.most items, 200 unless given, and says how many more there are; typing looks through all of them. A menu of fifty thousand items opens in 8 ms, not in 11 s. Consumers: a menu with search that must draw every item passes most: Infinity."
+      },
+      {
+        "kind": "new",
+        "page": "collections",
+        "component": "pagedRows",
+        "summary": "Rows in pieces of a hundred for virtualColumnList and virtualList, from @remixxx/ui/paged: an array as long as the whole, so the scroll bar is steady and nothing jumps when a piece arrives. need is the onRangeChange of the list, reset starts another order or filter and drops late answers, keep bounds the memory. Consumers: use it in place of an own paging."
+      },
+      {
+        "kind": "updated",
+        "page": "collections",
+        "component": "ColumnList,ItemList",
+        "summary": "Parts that draw every row warn once on a development page above 500 rows and name the virtual part, with limits.rows of @remixxx/ui/many. navList and dataTable do the same, and navList takes any number of rows without an error."
+      },
+      {
+        "kind": "updated",
+        "page": "monitoring",
+        "component": "Chart,AreaChart",
+        "summary": "A line draws at most four points for each pixel of its width, peaks kept, and the table of a series longer than 500 is made when it is opened: fifty thousand points take 32 ms and 33 elements, not 103 ms and 150,040."
+      },
+      {
+        "kind": "new",
+        "page": "guide",
+        "component": "Speed",
+        "summary": "Rule: content in under 100 ms with any number of rows. ui-checks/speed.mjs measures the parts in Chrome with 100, 1,000 and 50,000 rows against speed-budget.json, and ui-speed.test.mjs holds the budgets that need no browser."
+      }
+    ]
+  },
+  {
     "version": "2.154.0",
     "build": 236,
     "date": "2027-01-02",

@@ -2,7 +2,7 @@
   "shipped": {
     "react-inline.js": "bbe31156d260760c8c36359c2543e1cded048987ea96935925a2de536bef486a",
     "react-inline.d.ts": "23e94c11eec27f0040033f7ef1fb9091564900d0c156a1bac617319bad1d7266",
-    "react-charts.js": "4fd7e5f5de7c4c2bab831c75f3ad8e680f816e1999e8a88ee6e8dc9d64d9ba7b",
+    "react-charts.js": "33aa98b9f02a7c5b8a22e4ba5f4361c3701759fdc403ac03553281cc66a86f17",
     "react-charts.d.ts": "044b36f763eca66c533333ac77031b6d4a5d292c31e2889532e01191f877d818",
     "react-feedback.js": "c1bc3ab4620d59bb2fd80152ffec20a1072a841119c8730e0ea08122fd40edec",
     "react-feedback.d.ts": "deb1d9c6546324b53d463395b9860cfa5fee692c9d696177635aa3b32e42a611",
@@ -19,7 +19,7 @@
     "glyph.d.ts": "83a1c5d1612ec824d987242cd68e2a212e608229718d506e687b2a9d0bd1be2c",
     "modal.d.ts": "956699b5b04200b5ed8633cc2b401474f521b6426c946e10269b9c5858645707",
     "pagination.d.ts": "6b912d58f031089d1bafeb52a483c3887ac0cc0709fafdebcb747a78aa0d2cb6",
-    "react-charts.tsx": "b24313a4f8733263fe702f609a6f64d0f7beb942dde99ef953c3f1126fb75e24",
+    "react-charts.tsx": "7fa23698ce2a6ef027fc5f601af4f4cd6f8e20a24f800b4037d0f8d98d85c165",
     "react-controls.tsx": "2db4b033203b05470561f021e36e3a7340b63011d5ef45e788562c196df94d50",
     "react-feedback.tsx": "ae671e5a9735dad9f84432ffcaf3e3602e35e264c3a36e2d6eebbde66139c7ac",
     "react-inline.tsx": "632f63b63218063e090bc7ef7849f8195bdd64f60be32d99ee2ee9ce4358d8cc",

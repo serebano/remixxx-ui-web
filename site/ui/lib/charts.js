@@ -218,7 +218,12 @@ export function chart(specs, variantIndex = 0) {
   const head = el('figcaption','head',reading,choices.length>1 ? field : el('span','caption',choices[0].label))
   let plot = box('plot')
   const details = el('details','details',el('summary','', 'View data'))
-  details.ontoggle = () => { details.firstChild.textContent = details.open ? 'Hide data' : 'View data' }
+  // The table of a long series is made when it is opened: it has a row for every value.
+  let later = null
+  details.ontoggle = () => {
+    details.firstChild.textContent = details.open ? 'Hide data' : 'View data'
+    if (details.open && later) { details.append(later()); later = null }
+  }
   const figure = el('figure','chart',head,plot,details)
   function render() {
     const selected = choices[select.selectedIndex]
@@ -243,7 +248,8 @@ export function chart(specs, variantIndex = 0) {
     }
     const data = !bare && !part ? renderers[d.kind](plot,d,reading) : undefined
     details.hidden = bare || d.table === false
-    details.replaceChildren(details.firstChild, ...(bare ? [] : [dataTable(d,data)]))
+    later = !bare && !details.open && (d.labels?.length ?? 0) > 500 ? () => dataTable(d,data) : null
+    details.replaceChildren(details.firstChild, ...(bare || later ? [] : [dataTable(d,data)]))
   }
   select.onchange = render
   render()

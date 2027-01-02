@@ -1,7 +1,7 @@
 import { check, list, ceiling, format } from './chart-plots.js'
 import { color, el, box, svg, key, grid, point } from './chart-frame.js'
 import { hours, intervals } from './chart-intervals.js'
-import { runs } from './chart-samples.js'
+import { runs, thin } from './chart-samples.js'
 
 export function seriesData(d) {
   const n = d.labels.length, stacked = d.kind === 'stacked' || d.stacked
@@ -43,7 +43,8 @@ export function seriesData(d) {
 
 function trace(g, frame, line, x, y, area, partial, width = 2) {
   const {groups,tail} = runs(line.values,partial)
-  const coords = group => group.map(i => x(i)+','+y(line.values[i])).join(' ')
+  // The plot is 320 units wide and is drawn up to four times as wide: a quarter of a unit is a pixel.
+  const coords = group => thin(group.map(i => [x(i), y(line.values[i])]), .25).map(p => p[0]+','+p[1]).join(' ')
   const stroke = {fill:'none',stroke:line.color,'stroke-linejoin':'round','stroke-width':width,'vector-effect':'non-scaling-stroke'}
   const dot = i => {
     const mark = box('point')

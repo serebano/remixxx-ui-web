@@ -1,58 +1,40 @@
 {
   "name": "@remixxx/ui",
-  "version": "2.154.0",
-  "build": 236,
+  "version": "2.155.0",
+  "build": 237,
   "date": "2027-01-02",
-  "package": "https://ui.remi.xxx/remixxx-ui-2.154.0.tgz",
+  "package": "https://ui.remi.xxx/remixxx-ui-2.155.0.tgz",
   "changelog": "https://ui.remi.xxx/#changelog",
   "changes": [
     {
       "kind": "updated",
-      "page": "controls",
-      "component": "FilterChoices",
-      "summary": "In a bar its button keeps the room of the arrow, so the arrow no longer lies over the words."
+      "page": "menus",
+      "component": "Menu",
+      "summary": "A long detail or shortcut at the end of a row shortens first and is gone before the name loses a letter, so a name is never pushed away. With a search field a menu draws at most search.most items, 200 unless given, and says how many more there are; typing looks through all of them. A menu of fifty thousand items opens in 8 ms, not in 11 s. Consumers: a menu with search that must draw every item passes most: Infinity."
     },
     {
-      "kind": "updated",
-      "page": "feedback",
-      "component": "Spinner",
-      "summary": "decorative hides it from assistive technology beside words that already say what goes on, and role chooses status, img or none. Spinner and Loading of the React entry take decorative and role too."
-    },
-    {
-      "kind": "updated",
-      "page": "forms",
-      "component": "Switch",
-      "summary": "A disabled switch is as dim as every disabled control, .4 in place of .6."
-    },
-    {
-      "kind": "updated",
-      "page": "monitoring",
-      "component": "GroupedColumns,AreaChart",
-      "summary": "legendInset false centres the legend over the plot, between the axes, and a band takes radius for its corners."
-    },
-    {
-      "kind": "updated",
-      "page": "monitoring",
-      "component": "StatTile",
-      "summary": "quiet draws a value in words, as Not counted yet, in quiet type on the line of a figure, so the tiles of a row stay level."
-    },
-    {
-      "kind": "updated",
-      "page": "wizard",
-      "component": "WelcomeActions",
-      "summary": "The words of the main action keep their place when it starts to work: the ring takes no room and the arrow keeps its room unseen."
+      "kind": "new",
+      "page": "collections",
+      "component": "pagedRows",
+      "summary": "Rows in pieces of a hundred for virtualColumnList and virtualList, from @remixxx/ui/paged: an array as long as the whole, so the scroll bar is steady and nothing jumps when a piece arrives. need is the onRangeChange of the list, reset starts another order or filter and drops late answers, keep bounds the memory. Consumers: use it in place of an own paging."
     },
     {
       "kind": "updated",
       "page": "collections",
-      "component": "ColumnList",
-      "summary": "A compact row on its way is as high as a row, so nothing under the list moves when the rows arrive."
+      "component": "ColumnList,ItemList",
+      "summary": "Parts that draw every row warn once on a development page above 500 rows and name the virtual part, with limits.rows of @remixxx/ui/many. navList and dataTable do the same, and navList takes any number of rows without an error."
+    },
+    {
+      "kind": "updated",
+      "page": "monitoring",
+      "component": "Chart,AreaChart",
+      "summary": "A line draws at most four points for each pixel of its width, peaks kept, and the table of a series longer than 500 is made when it is opened: fifty thousand points take 32 ms and 33 elements, not 103 ms and 150,040."
     },
     {
       "kind": "new",
       "page": "guide",
-      "component": "Rules",
-      "summary": "Nothing drawn moves for a loading sign or a late answer. ui-checks/no-shift.mjs puts parts through such a change in Chrome and fails on any layout shift."
+      "component": "Speed",
+      "summary": "Rule: content in under 100 ms with any number of rows. ui-checks/speed.mjs measures the parts in Chrome with 100, 1,000 and 50,000 rows against speed-budget.json, and ui-speed.test.mjs holds the budgets that need no browser."
     }
   ]
 }

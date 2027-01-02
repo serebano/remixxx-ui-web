@@ -72,6 +72,7 @@ const english = {
   selectedRows: count => count.toLocaleString(locale()) + ' selected',
   clearSelection: 'Clear',
   sortedBy: (name, order) => name + ', ' + order,
+  moreRows: count => count.toLocaleString(locale()) + ' more. Search to find them.',
   fileKind: 'This kind of file is not taken here.',
   fileSize: 'The file is too large.',
   fileCount: 'Only one file is taken here.',

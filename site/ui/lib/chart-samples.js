@@ -11,6 +11,29 @@ export function distribution(label, segments, tone) {
 }
 
 // Split at the running interval so it never contributes to the completed area.
+/**
+ * At most four points for each step of width: the first, the lowest, the highest and the last. A line of fifty thousand
+ * values keeps its shape, its peaks included, and costs what a line as wide as the plot costs.
+ */
+export function thin(points, step = 1) {
+  if (points.length < 3 || points.length <= 4 * ((points.at(-1)[0] - points[0][0]) / step + 1)) return points
+  const out = []
+  let at, first, low, high, last
+  const put = () => {
+    if (!first) return
+    out.push(first)
+    for (const p of low[0] <= high[0] ? [low, high] : [high, low]) if (p !== out.at(-1) && p !== last) out.push(p)
+    if (last !== out.at(-1)) out.push(last)
+  }
+  for (const p of points) {
+    const slot = Math.floor(p[0] / step)
+    if (slot !== at) { put(); at = slot; first = low = high = last = p }
+    else { if (p[1] < low[1]) low = p; if (p[1] > high[1]) high = p; last = p }
+  }
+  put()
+  return out
+}
+
 export function runs(values, partialIndex, connect = false) {
   const groups = []
   let current = [], tail

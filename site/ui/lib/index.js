@@ -1,5 +1,6 @@
 import { blockSource } from './code-block.js'
 import { focusOnOpen } from './held-key.js'
+import { many } from './many.js'
 import { icon } from './icons.js'
 import { composerFrame, grows } from './grow.js'
 import { hosted } from './modal.js'
@@ -13,7 +14,9 @@ export { names } from './icons-more.js'
 function make(tag, classes, ...children) {
   const el = document.createElement(tag)
   el.className = classes
-  el.append(...children.filter(child => child != null && child !== false))
+  const kept = children.filter(child => child != null && child !== false)
+  // In pieces: a call takes only so many arguments.
+  for (let i = 0; i < kept.length; i += 4096) el.append(...kept.slice(i, i + 4096))
   return el
 }
 /** The options of a part that takes them as a plain object before its children. Removes them from the children. */
@@ -234,6 +237,7 @@ export function navItem(row, { status, actions = [], toggle, fold, menu: more, k
 /** A list of rows. A plain object before the rows gives options: `rows: 'tall'` is the form of a list in a page, `place: 'page'` gives its rows a fill under the pointer. */
 export function navList(...rows) {
   const { rows: size, place } = optionsOf(rows), el = make('div', 'r-nav-list', ...rows)
+  many('navList', rows.length, 'virtualList')
   if (size) el.dataset.rows = size
   // The rows are those of a page; the list itself is no sidebar and draws no line.
   if (place) { el.dataset.place = place; el.dataset.line = 'none' }

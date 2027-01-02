@@ -1379,3 +1379,29 @@ test('a group caption and a second action beside a disabled choice', { skip }, a
   assert.equal(active(), item('Work'))
   assert.deepEqual(log, ['login'])
 })
+
+test('many items: a menu with a search field draws the first two hundred and says how many more there are', { skip }, async () => {
+  const items = Array.from({ length: 50000 }, (_, i) => ({ id: 's' + i, label: 'Site ' + i }))
+  const { view, open } = setup({ items, search: { placeholder: 'Find', empty: 'None' } })
+  const start = performance.now()
+  await open()
+  assert.ok(performance.now() - start < 1500, 'opens without drawing fifty thousand rows')
+  assert.equal($$('.ui-menu-item').length, 200)
+  assert.equal($('.ui-menu-about').textContent, '49,800 more. Search to find them.')
+  // The search looks through all of them, not only through what is drawn.
+  const field = $('.ui-menu input')
+  const type = async text => { field.value = text; field.dispatchEvent(new w.Event('input', { bubbles: true })); await tick() }
+  await type('Site 49999')
+  assert.deepEqual($$('.ui-menu-item').map(row => row.textContent), ['Site 49999'])
+  assert.equal($('.ui-menu-about'), null)
+  // The host sets the number and the words.
+  view.update({ search: { placeholder: 'Find', empty: 'None', most: 3, more: left => left + ' hidden' } })
+  await type('')
+  assert.deepEqual([$$('.ui-menu-item').length, $('.ui-menu-about').textContent], [3, '49997 hidden'])
+})
+
+test('a long text at the end of a row shortens before the name does', () => {
+  const sheet = readFileSync(new URL('./ui/lib/menu.css', import.meta.url), 'utf8')
+  assert.match(sheet, /\.ui-menu-keys, \.ui-menu-detail \{ flex: 0 1000 auto; overflow: hidden; text-overflow: ellipsis \}\n\.ui-menu-detail \{ min-inline-size: 0 \}/)
+  assert.match(sheet, /\.ui-menu-text \{ position: relative; flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis;/)
+})

@@ -1,6 +1,6 @@
 # Public API
 
-Version 2.154.0 · build 236 · 186 entry points
+Version 2.155.0 · build 237 · 189 entry points
 
 Use the import names in the first column. Follow the declaration links for props, callbacks and keyboard behavior. See the [component guide](site/ui/lib/README.md) for examples.
 
@@ -47,6 +47,9 @@ Use the import names in the first column. Follow the declaration links for props
 | `@remixxx/ui/search-picker.css` | [search-picker.css](site/ui/lib/search-picker.css) | — |
 | `@remixxx/ui/terminal` | [terminal.js](site/ui/lib/terminal.js) | [terminal.d.ts](site/ui/lib/terminal.d.ts) |
 | `@remixxx/ui/terminal.css` | [terminal.css](site/ui/lib/terminal.css) | — |
+| `@remixxx/ui/many` | [many.js](site/ui/lib/many.js) | [many.d.ts](site/ui/lib/many.d.ts) |
+| `@remixxx/ui/paged` | [paged.js](site/ui/lib/paged.js) | [paged.d.ts](site/ui/lib/paged.d.ts) |
+| `@remixxx/ui/chart-samples` | [chart-samples.js](site/ui/lib/chart-samples.js) | [chart-samples.d.ts](site/ui/lib/chart-samples.d.ts) |
 | `@remixxx/ui/virtual-list` | [virtual-list.js](site/ui/lib/virtual-list.js) | [virtual-list.d.ts](site/ui/lib/virtual-list.d.ts) |
 | `@remixxx/ui/virtual-list.css` | [virtual-list.css](site/ui/lib/virtual-list.css) | — |
 | `@remixxx/ui/nav` | [nav.js](site/ui/lib/nav.js) | [nav.d.ts](site/ui/lib/nav.d.ts) |

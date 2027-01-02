@@ -5,6 +5,7 @@ import { headingHint } from './heading-hint.js'
 import { dom } from './core.js'
 import { glyph } from './glyph.js'
 import { labels } from './labels.js'
+import { many } from './many.js'
 import { cls, rootRef, spin } from './spinner.js'
 
 const list = content => content == null || content === false || content === '' ? [] : Array.isArray(content) ? content : [content]
@@ -94,7 +95,7 @@ function listView(p, h, self) {
           : column.tooltip ? h('span', headingHint(column.tooltip), column.label) : column.label)),
       p.hasActions ? h('div', { key: ' a', className: 'ui-items-col ui-items-col-actions' }) : null) : null,
     h('ul', { key: 'list', className: 'ui-items-list', role: 'list', 'aria-label': p.label, 'aria-busy': p.loading ? 'true' : undefined },
-      p.items.map(item => item.row || row(h, p, item, 0)),
+      (many('itemList', p.items.length, 'virtualList'), p.items.map(item => item.row || row(h, p, item, 0))),
       // Rows on their way have no stand-in rows: the one waiting mark stands in the middle of the place they will take.
       // Rows that are already there stay, and the mark waits under them.
       p.loading ? h('li', { key: ' wait', className: 'ui-item ui-item-wait', 'aria-hidden': 'true', style: { '--ui-item-wait-rows': p.items.length ? 1 : p.loading === true ? 8 : p.loading } }, spin(h, 32)) : null),
