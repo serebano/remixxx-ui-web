@@ -1,5 +1,36 @@
 export const releases = [
   {
+    "version": "2.161.0",
+    "build": 243,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "navigation",
+        "component": "Pagination",
+        "summary": "total may be null or left out: the number of pages is not known. The part then shows the two arrows with the page in words between them, and hasNext says whether the next arrow can be pressed. The numbers appear when the total is given, and the page stays. New label page."
+      },
+      {
+        "kind": "updated",
+        "page": "collections",
+        "component": "DataTable",
+        "summary": "total and totalPages may be null: not known yet, or their reading failed. The rows are shown all the same, the count line has a dash in the element the number takes later, and the table pages with the two arrows by hasNext. Before, the table needed a number and a host without one showed 0 or hid the pages."
+      },
+      {
+        "kind": "updated",
+        "page": "navigation",
+        "component": "PageTabs",
+        "summary": "countDigits keeps the room of a count from the start: every count is as wide as that many digits, and a count given as null holds its place without a fill until it comes, so a count that arrives late moves no tab. In both forms."
+      },
+      {
+        "kind": "updated",
+        "page": "collections",
+        "component": "VirtualList",
+        "summary": "moved() carries the measured heights with their rows by key. After a new order, or a whole new list, a row of two lines is as high at its new index, so the first row in view and the chosen row are right at once. Before, the heights stayed at their old indexes and the view jumped until the rows above were measured again."
+      }
+    ]
+  },
+  {
     "version": "2.160.0",
     "build": 242,
     "date": "2027-01-02",

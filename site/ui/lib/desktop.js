@@ -208,13 +208,15 @@ function navigationIndex(event, index, count) {
 let tabIds = 0
 const tabId = (panel, value) => panel + '-tab-' + encodeURIComponent(value)
 export const tabPanel = (id, value) => ({ id, role: 'tabpanel', 'aria-labelledby': tabId(id, value) })
-export function pageTabs(label, items, value, onChange, { panel, look } = {}) {
+export function pageTabs(label, items, value, onChange, { panel, look, countDigits } = {}) {
   const keys = new Map(items.map((item, i) => [item.value, i]))
   if (!items.length || keys.size !== items.length || !keys.has(value)) {
     throw new RangeError('Provide distinct page values and select an existing page')
   }
   const root = part('PageTabs', element('div', 'rd-page-tabs'))
   if (look === 'pills' || look === 'line') root.dataset.look = look
+  // The room of a count is kept from the start, so that a count that comes late moves no tab.
+  if (countDigits > 0) root.style.setProperty('--rd-count-room', countDigits + 'ch')
   const bar = segmented(label, items, value, choose)
   const state = panel ? 'aria-selected' : 'aria-pressed'
   const options = items.map(({ label, value, count, disabled, reason }, i) => {
@@ -224,6 +226,12 @@ export function pageTabs(label, items, value, onChange, { panel, look } = {}) {
       label += ' (' + count + ')'
       tab.append(element('span', 'rd-tab-count', String(count)))
       tab.setAttribute('aria-label', label)
+    } else if (count === null && countDigits > 0) {
+      // A count that is still to come: its room, and nothing to read.
+      const room = element('span', 'rd-tab-count')
+      room.dataset.pending = ''
+      room.setAttribute('aria-hidden', 'true')
+      tab.append(room)
     }
     if (disabled && reason) {
       tab.title = reason

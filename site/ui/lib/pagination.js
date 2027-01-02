@@ -24,6 +24,14 @@ function make(self) {
   let shown = 1, seen, count, focused = false, moves = false
   const e = {
     now({ page: given, total }) {
+      // A total that is not known yet: only the page counts, and the host says whether one follows.
+      if (total == null) {
+        if (given !== undefined && !whole(given)) throw new RangeError('Page must be a positive integer')
+        if (given !== undefined && (given !== seen || count != null)) shown = given
+        seen = given
+        count = null
+        return shown
+      }
       if (!whole(total) || (given !== undefined && (!whole(given) || (given !== seen && given > total)))) {
         throw new RangeError('Page and total must be positive integers with page no greater than total')
       }
@@ -40,7 +48,8 @@ function make(self) {
     // Before a view: a button with the focus may leave with it or be disabled by it.
     watch() { focused = !!self.el?.contains(activeIn(self.el)) },
     go(next, focus) {
-      if (next === shown || next < 1 || next > self.props.total) return
+      const total = self.props.total
+      if (next === shown || next < 1 || (total == null ? next > shown + (self.props.hasNext ? 1 : 0) : next > total)) return
       shown = next
       moves = focus
       if (self.dom) e.take(next)
@@ -50,7 +59,7 @@ function make(self) {
     },
     key(event) {
       const ahead = getComputedStyle(self.el).direction === 'rtl' ? -1 : 1
-      const next = { Home: 1, End: self.props.total, ArrowLeft: shown - ahead, ArrowRight: shown + ahead }[event.key]
+      const next = { Home: 1, End: self.props.total ?? undefined, ArrowLeft: shown - ahead, ArrowRight: shown + ahead }[event.key]
       if (next === undefined) return
       event.preventDefault()
       e.go(next, true)
@@ -72,8 +81,13 @@ function view(p, h, self) {
   const e = self.e, total = p.total, page = e.now(p), words = labelsFor(p.labels)
   e.watch()
   const step = (key, name, icon, next) => h('button', {
-    key, type: 'button', className: 'rs-btn rs-icon', 'aria-label': name, disabled: next < 1 || next > total, onClick: () => e.go(next),
+    key, type: 'button', className: 'rs-btn rs-icon', 'aria-label': name, disabled: next < 1 || (total == null ? next > page && !p.hasNext : next > total), onClick: () => e.go(next),
   }, glyph(h, icon, 16))
+  // Without a total: the two arrows and the page in words between them. The numbers come when the total is known.
+  if (total == null) return h('div', { ref: self.root, className: 'rs-root rs-pagination', 'data-component': 'Pagination', 'data-total': 'unknown', role: 'navigation', 'aria-label': p.label, onKeyDown: e.key },
+    step('previous', words.previousPage, 'chevronLeft', page - 1),
+    h('span', { key: 'short', className: 'rs-page-now', role: 'status' }, words.page(page)),
+    step('next', words.nextPage, 'chevronRight', page + 1))
   // Without a word from the host the numbers and the words are both here, and the room decides which of them is shown. Three pages always fit.
   const numbers = p.compact !== true, short = p.compact ?? total > 3, digits = String(total).length
   return h('div', { ref: self.root, className: 'rs-root rs-pagination', 'data-component': 'Pagination', role: 'navigation', 'aria-label': p.label, onKeyDown: e.key },

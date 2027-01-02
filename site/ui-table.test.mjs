@@ -246,3 +246,43 @@ test('column help describes the sort control or the static heading and closes on
   await act(() => root.unmount())
   box.remove()
 })
+
+test('a total that is not known: two arrows and the page in words, then the numbers; the table keeps its rows', { skip }, async () => {
+  for (const form of ['plain', 'react']) {
+    const seen = [], part = await forms[form]({ total: null, page: 1, hasNext: true, onChange: page => seen.push(page) })
+    const host = part.host, arrows = () => [button(host, 'Previous page').disabled, button(host, 'Next page').disabled]
+    assert.equal(host.querySelector('.rs-pagination, [data-component=Pagination]')?.dataset.total ?? host.dataset.total, 'unknown', form)
+    assert.equal(host.querySelector('.rs-page-now').textContent, 'Page 1')
+    assert.equal(host.querySelector('.rs-pages'), null, 'no numbers without a total')
+    assert.deepEqual(arrows(), [true, false])
+    await act(() => button(host, 'Next page').click())
+    assert.deepEqual(seen, [2])
+    await part.set({ total: null, page: 2, hasNext: false })
+    assert.equal(host.querySelector('.rs-page-now').textContent, 'Page 2')
+    assert.deepEqual(arrows(), [false, true], 'the caller says that no page follows')
+    await act(() => button(host, 'Next page').click())
+    assert.deepEqual(seen, [2], 'a press on the last page does nothing')
+    // The total comes: the numbers appear and the page stays.
+    await part.set({ total: 7, page: 2, hasNext: undefined })
+    assert.equal(line(host), '1 2* 3 4 5 6 7')
+    await part.leave()
+  }
+  assert.throws(() => pagination({ total: null, page: 0 }), RangeError)
+  const box = doc.body.appendChild(doc.createElement('div')), root = createRoot(box), rows = [{ n: 'a' }, { n: 'b' }]
+  const table = more => act(() => root.render(h(R.DataTable, { rows, columns: [{ id: 'n', header: 'Name', cell: row => row.n }], rowId: row => row.n, label: 'Sites', noun: 'sites', empty: 'None', page: 1, onPageChange() {}, ...more })))
+  await table({ total: null, totalPages: null, hasNext: true })
+  const count = () => [box.querySelector('.rd-total').dataset.total, box.querySelector('.rd-total-number').textContent, box.querySelector('.rd-total').textContent]
+  assert.deepEqual(count(), ['unknown', '—', '— sites'], 'a dash, not 0 and not a guess')
+  assert.equal(box.querySelectorAll('tbody tr').length, 2, 'the rows are shown without a total')
+  assert.equal(button(box, 'Next page').disabled, false)
+  assert.equal(box.querySelector('.rs-page-now').textContent, 'Page 1')
+  const place = box.querySelector('.rd-total-number')
+  await table({ total: 1234, totalPages: 50 })
+  assert.deepEqual(count(), [undefined, '1,234', '1,234 sites'])
+  assert.equal(box.querySelector('.rd-total-number'), place, 'the number stands in the element of the dash')
+  // One page of rows and no total: nothing to page.
+  await table({ total: null, totalPages: null, hasNext: false })
+  assert.equal(box.querySelector('.rs-pagination'), null)
+  assert.equal(box.querySelectorAll('tbody tr').length, 2)
+  await act(() => root.unmount()); box.remove()
+})

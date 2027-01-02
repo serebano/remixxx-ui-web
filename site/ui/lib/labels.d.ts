@@ -37,6 +37,8 @@ export interface Labels {
   nextPage: string
   /** A page number for a screen reader, and the text between the arrows of the compact form. @default (page, total) => 'Page 3 of 20' */
   pageOf(page: number, total: number): string
+  /** The page in words where the number of pages is not known. */
+  page(page: number): string
   /** The button that stops a running job. @default 'Stop' */
   stop: string
   /** The same button while the job is being stopped. @default 'Stopping…' */

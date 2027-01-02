@@ -174,6 +174,8 @@ test('the React controls have the markup of the plain ones', { skip }, async () 
     pair(h(R.FilterSelect, { ...choice, value: 'b' }), ui.select('L', pages, 'b')),
     pair(h(R.PageTabs, choice), ui.pageTabs('L', pages, 'a')),
     pair(h(R.PageTabs, { ...choice, look: 'pills', panel: 'p' }), ui.pageTabs('L', pages, 'a', null, { look: 'pills', panel: 'p' })),
+    // A count that is still to come holds its room in both forms, and one that is there has the same room.
+    pair(h(R.PageTabs, { ...choice, countDigits: 3, options: [{ id: 'a', label: 'Alpha', count: null }, { id: 'b', label: 'Beta', count: 12 }] }), ui.pageTabs('L', [{ value: 'a', label: 'Alpha', count: null }, { value: 'b', label: 'Beta', count: 12 }], 'a', null, { countDigits: 3 })),
     pair(h(R.Segments, choice), roving(ui.segmented('L', pages, 'a'))),
     pair(h(R.Meter, { label: 'L', value: 3 }), ui.meterBar('L', 3)),
     pair(h(R.Progress, { label: 'L', percent: 120, hint: 'h' }), ui.progressRow('L', 120, 'h')),

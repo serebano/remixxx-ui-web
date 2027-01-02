@@ -775,3 +775,32 @@ test('a bundle with one React component holds only that one: nothing is read fro
     assert.doesNotMatch(call.replace(/=> [\w.]+\([^)]*\)/g, '=> 0'), /\w\.\w/, file + ': ' + line)
   }
 })
+
+test('virtual list: measured heights go with their rows through a new order, so the first row in view stays', async () => {
+  const env = page(), v = host(env, { measured: true, rowHeight: 20, count: 400, active: 12 }), { list, data } = v
+  env.resize([list, 400])
+  await tick()
+  // Rows of three heights, none of them the estimate: 64, 44 and 28.
+  const high = id => [64, 44, 28][+id.slice(1) % 3], keyOf = row => row.id.slice(row.id.lastIndexOf('-') + 1)
+  const measuredOnce = new Set()
+  const measure = async () => { env.resize(...v.rows().map(row => (measuredOnce.add(data[+row.dataset.index].id), [row, high(data[+row.dataset.index].id)]))); await tick() }
+  await measure()
+  await v.scroll(64 + 44 + 28 + 64 + 10)
+  await measure()
+  const first = v.rows().find(row => top(row) <= list._top && top(row) + high(data[+row.dataset.index].id) > list._top)
+  assert.equal(first.dataset.index, '4', 'row 4 is the first in view, 10 px of it scrolled past')
+  const key = data[4].id, past = list._top - top(first)
+  assert.equal(past, 10)
+  // A new list: the first two rows are gone to the end, so every row moves up by two, to indexes that held other heights.
+  data.push(...data.splice(0, 2))
+  const where = new Map(data.map((item, i) => [item.id, i]))
+  list.moved(name => where.get(name) ?? -1)
+  await tick()
+  const now = v.rows().find(row => +row.dataset.index === where.get(key))
+  assert.equal(where.get(key), 2)
+  assert.equal(list._top - top(now), past, 'the same row is first in view, with the part that was scrolled past')
+  assert.equal(top(now), 28 + 64, 'above it stand two rows with the heights they were measured with: not the estimate, not those of the rows that stood there')
+  assert.deepEqual(v.log.active.at(-1), where.get('k12'), 'the chosen row is reported where it went')
+  // The rows that went to the end keep their heights there.
+  assert.equal(list.firstElementChild.style.height, (data.reduce((sum, item) => sum + (measuredOnce.has(item.id) ? high(item.id) : 20), 0)) + 'px')
+})
