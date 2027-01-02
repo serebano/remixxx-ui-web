@@ -568,3 +568,51 @@ test('a column of a set width gives way where a cell holds one line, and keeps i
   assert.equal(tracks({ metaColumn: { label: 'Address' } }), 'minmax(110px, 1fr) minmax(0, 2fr) minmax(0, 170px)', 'the note has no least width, so it gives way first')
   assert.equal(tracks({ look: 'framed' }), 'minmax(110px, 1fr) 170px')
 })
+
+test('virtual list: a control in a row that is drawn again keeps the focus, and a new order keeps the row in view and its offset', { skip }, async () => {
+  const { virtualList } = await import(pathToFileURL(join(temp, 'lib/virtual-list.js')).href)
+  let sites = Array.from({ length: 50000 }, (_, i) => ({ id: 's' + i, name: 'Site ' + String(i).padStart(5, '0'), state: 'Live' }))
+  const row = i => {
+    const line = doc.createElement('div'), open = doc.createElement('button'), more = doc.createElement('button')
+    open.setAttribute('aria-label', 'Open ' + sites[i].name); open.textContent = 'Open'
+    more.textContent = 'More'
+    line.append(sites[i].name + ' ' + sites[i].state, open, more)
+    return line
+  }
+  const active = []
+  const list = put(virtualList({ label: 'Sites', count: sites.length, rowHeight: 40, rowKey: i => sites[i].id, renderRow: row, active: 0, onActiveChange: i => { active.push(i); list.update({ active: i }) } }))
+  await tick()
+  const shown = () => $$(list, '.ui-virtual-row').map(el => +el.dataset.index), text = i => $(list, '[data-index="' + i + '"]').textContent
+  assert.ok(shown().length < 40, 'only rows in view are drawn')
+  // A row is drawn again with a new state: the same control of the same row has the focus.
+  const open = $(list, '[data-index="3"] button')
+  open.focus()
+  sites[3] = { ...sites[3], state: 'Offline' }
+  list.refresh(3)
+  await tick()
+  assert.match(text(3), /Offline/)
+  assert.notEqual(doc.activeElement, open, 'the old button is gone')
+  assert.equal(doc.activeElement.getAttribute('aria-label'), 'Open Site 00003')
+  // The second control has no name: it is known by its place.
+  $$(list, '[data-index="3"] button')[1].focus()
+  list.refresh()
+  await tick()
+  assert.deepEqual([doc.activeElement.textContent, doc.activeElement.closest('.ui-virtual-row').dataset.index], ['More', '3'])
+  // In the middle, 15 px into row 25000. The first site is renamed past the last: every row moves up by one.
+  doc.activeElement.blur()
+  list.scrollToIndex(25000, 'start')
+  await tick()
+  list.scrollTop += 15
+  list.dispatchEvent(new w.Event('scroll'))
+  await tick()
+  const seen = text(25000), at = list.scrollTop
+  assert.equal(at, 25000 * 40 + 15)
+  const [first, ...rest] = sites
+  sites = [...rest, { ...first, name: 'Zzz' }]
+  const where = new Map(sites.map((site, i) => [site.id, i]))
+  list.moved(key => where.get(key) ?? -1)
+  await tick()
+  assert.equal(text(24999), seen, 'the same site is the first in view')
+  assert.equal(list.scrollTop, 24999 * 40 + 15, 'with the part that was scrolled past')
+  assert.deepEqual(active, [49999], 'the active row is reported where it went')
+})

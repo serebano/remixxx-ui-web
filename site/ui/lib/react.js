@@ -6,6 +6,7 @@ import "./icons-more.js";
 import { glyphAttrs } from "./glyph.js";
 import { createElement, useCallback, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { react } from "./core.js";
+import { composed, composing } from "./composed.js";
 import { definition as paginationDefinition } from "./pagination.js";
 import { definition as menuDefinition } from "./menu.js";
 import { definition as markDefinition } from "./mark.js";
@@ -230,16 +231,21 @@ export function FilterPills({ label, value, options, onChange }) {
     return _jsx("span", { className: "rd-control-host", children: _jsx(Bar, { label: label, items: items, value: shown, pills: true, onPress: next => { show(next); onChange(next); } }) });
 }
 // Text on screen is the reader's until the next render, which brings the value of the host. A caret stays where the text stays.
-function useText(value) {
+function useText(value, held) {
     const input = useRef(null);
-    useLayoutEffect(() => { if (input.current.value !== value)
+    // A text that is being composed is left alone: writing into the field would end the composition.
+    useLayoutEffect(() => { if (!held?.during && input.current.value !== value)
         input.current.value = value; });
     return input;
 }
 export function Search({ label, value, placeholder, onChange, className, isLoading, onSubmit, clearLabel, glyph }) {
-    const input = useText(value);
-    return searchBox(createElement, { className: ("rd-search " + (className ?? "")).trim(), "aria-busy": isLoading }, glyph === false ? null : _jsx(Glyph, { name: "search", size: 16 }), _jsx("input", { ref: input, type: "search", "data-variant": "default", "data-component": "Field", "aria-label": label, placeholder: placeholder, defaultValue: value, onInput: event => onChange(event.currentTarget.value), onKeyDown: event => {
-            if (event.nativeEvent.isComposing || event.defaultPrevented)
+    const report = useRef(onChange);
+    useLayoutEffect(() => { report.current = onChange; });
+    // Nothing goes out while a text is composed, and its end goes out once.
+    const typing = useMemo(() => composed(event => report.current(event.currentTarget.value)), []);
+    const input = useText(value, typing);
+    return searchBox(createElement, { className: ("rd-search " + (className ?? "")).trim(), "aria-busy": isLoading }, glyph === false ? null : _jsx(Glyph, { name: "search", size: 16 }), _jsx("input", { ref: input, type: "search", "data-variant": "default", "data-component": "Field", "aria-label": label, placeholder: placeholder, defaultValue: value, onInput: typing.onInput, onCompositionStart: typing.onCompositionStart, onCompositionEnd: typing.onCompositionEnd, onKeyDown: event => {
+            if (composing(event) || event.defaultPrevented)
                 return;
             if (event.key === "Escape" && clearLabel && event.currentTarget.value) {
                 event.preventDefault();

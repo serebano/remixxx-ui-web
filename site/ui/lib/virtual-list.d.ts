@@ -121,9 +121,17 @@ export interface VirtualListHandle {
   splice(index: number, removed: number, added: number): void
   /**
    * The content or state of the rows from `first` to `last` changed, both included. Without `last` one
-   * row, without arguments all rows. Only shown rows are rendered again.
+   * row, without arguments all rows. Only shown rows are rendered again. A control inside such a row that has the focus keeps
+   * it: the same control of the same row, by its `data-action` or accessible name, else by its place among the controls.
    */
   refresh(first?: number, last?: number): void
+  /**
+   * The rows have another order, after a sort or a row that changed its place: `indexOf` gives the index a row key has now,
+   * or -1 when the row is gone. The first row in view stays where it is, with the part of it that was scrolled past, in place
+   * of a jump to the top; the active row is reported at its new index; a control inside a row that has the focus keeps it.
+   * All shown rows are rendered again. Heights of `measured` rows are measured again as they are shown.
+   */
+  moved(indexOf: (key: string) => number): void
   /** @default 'nearest' */
   scrollToIndex(index: number, align?: 'nearest' | 'start' | 'center' | 'end'): void
   /** Whether the list is at its end. With `followEnd` it stays so until it is moved up, also while its height changes. */

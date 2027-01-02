@@ -1,4 +1,5 @@
 import * as ui from './index.js'
+import { composed } from './composed.js'
 import { addDays, addMonths, dateFormat, keyDay, monthStart, pad, parse, today, weekday } from './calendar.js'
 
 let serial = 0
@@ -83,7 +84,11 @@ export function combobox({ label, items, value = '', placeholder = 'Search…', 
     input.setAttribute('aria-expanded', String(!list.hidden))
     highlight(last ? options.length - 1 : Math.max(0, options.indexOf(value)))
   }
-  input.oninput = () => show(input.value)
+  // A composed text filters when it is whole, once.
+  const typing = composed(() => show(input.value))
+  input.oninput = typing.onInput
+  input.addEventListener('compositionstart', typing.onCompositionStart)
+  input.addEventListener('compositionend', typing.onCompositionEnd)
   input.onclick = () => { if (!filtering()) { input.select(); show() } }
   input.onblur = close
   input.onkeydown = event => {

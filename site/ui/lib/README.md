@@ -1,6 +1,6 @@
 # Remixxx UI
 
-Version 2.156.0 · build 238 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
+Version 2.157.0 · build 239 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
 
 A browser library with native DOM elements, ES modules, TypeScript declarations and system fonts. The DOM entries have no runtime dependencies, telemetry, accounts or network clients. Only the React entries require React 19.
 
@@ -21,7 +21,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.156.0.tgz](https://ui.remi.xxx/remixxx-ui-2.156.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.157.0.tgz](https://ui.remi.xxx/remixxx-ui-2.157.0.tgz).
 <!-- install:end -->
 
 The same file can be downloaded from [the explorer](https://ui.remi.xxx/#changelog) and installed from disk.
@@ -166,6 +166,7 @@ Entries with code:
 | `@remixxx/ui/settings` | `settingsPage`, `settingsHeader`, `settingsSection`, `settingsRow`, `settingsText`, `settingsTable`, `settingsSplit`, `settingsIntro`, `settingsUsage`, `settingsGroup` and `settingsOutput`: a page of settings with slots for buttons, tabs, a bar that stays in view, icons and warnings, a framed table, rows beside a picture, a text with its button beside a picture, a bar that shows what takes how much or how much of a limit is left, rows that open under a heading and the answer of a command. `settingsRow` takes `controlBelow` for a second control under the first, each with a spoken name, `result` for what a check gave, `state` for a dot before the description with a word for screen readers, and `wide` for a long description. `settingsSection` takes `rows: 'apart'` for rows without rules and `small` for a heading that belongs to the part above, `settingsUsage` takes `details` for a list of amounts that opens. `settingsText` with `tone: 'loading'` stands in a section while its rows are fetched. |
 | `@remixxx/ui/directory` | `directoryPage`, `directoryHead`, `directorySection`, `directoryList` and `directoryPrompts`: a page of things to browse and open, such as plugins or templates, and the page of one entry. |
 | `@remixxx/ui/labels` | `setLabels`, `labels`, `setLocale` and `locale`: the built-in words of the library and its language tag. |
+| `@remixxx/ui/composed` | `composed` and `composing`: a field that reports what is typed says nothing while a text is composed (Chinese, Japanese, Korean, a letter with its accent) and reports its end once. Search, the field of a menu, `searchPicker` and `combobox` use it. |
 | `@remixxx/ui/paged` | `pagedRows`: rows that come in pieces of a hundred, in an array as long as the whole, for `virtualColumnList` and `virtualList`. |
 | `@remixxx/ui/many` | `limits` and `many`: the number of rows above which a part that draws every row warns on a development page. |
 | `@remixxx/ui/chart-samples` | `thin`, `runs` and `distribution`: a long line reduced to the points of its width, and the runs of a series with gaps. |
@@ -591,7 +592,7 @@ All values are custom properties in `tokens.css`. Override them on the `rx2` ele
 
 ## What an app ships
 
-Sizes of 2.156.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
+Sizes of 2.157.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
 
 | The app imports | Size |
 |---|---|
