@@ -17,9 +17,10 @@ export function actionButton(h, a, press, more) {
   const locked = a.disabled || a.busy, typed = typedOf(a)
   return h('button', {
     key: more?.key ?? a.id, type: 'button', className: 'r-button ui-action', 'data-tone': more?.tone || a.tone || 'outline', 'data-size': more?.size, ...actionData(typed ? typed.action : a.id, a.args),
-    tabIndex: 0, hidden: a.hidden || undefined, 'aria-label': a.name, 'aria-disabled': locked ? 'true' : undefined, 'data-busy': a.busy ? '' : undefined, 'aria-busy': a.busy ? 'true' : undefined,
+    tabIndex: 0, hidden: a.hidden || undefined, 'aria-label': a.name, 'aria-disabled': locked ? 'true' : undefined, 'data-busy': a.busy ? a.glyph ? '' : 'over' : undefined, 'aria-busy': a.busy ? 'true' : undefined,
     'aria-describedby': locked ? more?.describedBy : undefined, onClick: event => { if (!locked && !(event?.detail > 1)) typed ? press?.(a.id, typed) : press?.(a.id) },
-  }, a.busy ? spin(h, 14) : a.glyph ? glyph(h, a.glyph, 16) : null, a.label, a.shortcut ? h('kbd', { key: 'k', className: 'rd-key', dir: 'ltr', 'aria-hidden': 'true' }, a.shortcut) : null)
+    // A button keeps its width while it works: the mark takes the place of the picture, or stands over the words, which keep their room unseen.
+  }, a.busy ? spin(h, a.glyph ? 16 : 14) : a.glyph ? glyph(h, a.glyph, 16) : null, a.busy && !a.glyph ? h('span', { key: 'w', className: 'ui-actions-words' }, a.label) : a.label, a.shortcut ? h('kbd', { key: 'k', className: 'rd-key', dir: 'ltr', 'aria-hidden': 'true' }, a.shortcut) : null)
 }
 
 export { held }

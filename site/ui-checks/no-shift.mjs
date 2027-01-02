@@ -8,7 +8,7 @@ import { serve } from './lib-checks.mjs'
 /** In the page: each case draws a part, waits, changes it as a late answer does, and lists what moved. */
 async function cases(base) {
   const lib = name => import(base + 'ui/lib/' + name + '.js')
-  for (const name of ['tokens', 'ui', 'react', 'desktop', 'mark', 'spinner', 'column-list', 'tab-strip', 'welcome', 'log-list', 'virtual-list', 'list-foot', 'action-bar', 'progress-button']) {
+  for (const name of ['tokens', 'ui', 'react', 'desktop', 'mark', 'spinner', 'column-list', 'tab-strip', 'welcome', 'log-list', 'virtual-list', 'list-foot', 'action-bar', 'progress-button', 'prompt', 'prompt-chips', 'menu']) {
     await new Promise(done => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: base + 'ui/lib/' + name + '.css', onload: done, onerror: done })))
   }
   document.body.className = 'rx2'
@@ -72,6 +72,40 @@ async function cases(base) {
     log.style.height = '200px'
     host.append(log, under())
     return () => log.update({ lines: lines(34) })
+  })
+  // The composer of a chat: what was said stands above it, and nothing of it or of the composer moves when a reply starts or ends.
+  const ui = await lib('index'), { actionBar } = await lib('action-bar')
+  const said = () => under('What was said before, above the composer')
+  await run('chat composer: a reply starts', host => {
+    const box = ui.promptBox({ value: 'Write the next post', onSend() {} })
+    host.append(said(), box, under())
+    return () => box.update({ onStop() {} })
+  })
+  await run('chat composer: a reply ends', host => {
+    const box = ui.promptBox({ value: 'Write the next post', onSend() {}, onStop() {} })
+    host.append(said(), box, under())
+    return () => box.update({ onStop: null })
+  })
+  await run('chat composer: Send is held back', host => {
+    const box = ui.promptBox({ value: 'Write the next post', onSend() {} })
+    host.append(said(), box, under())
+    return () => box.update({ canSend: false })
+  })
+  await run('composer: a line appears beside Send', host => {
+    const form = ui.composer({ value: 'Write the next post', onSend() {} })
+    host.append(said(), form, under())
+    return () => form.setNote('Choose a model first')
+  })
+  const buttons = busy => ({ label: 'Publish', start: [{ id: 'back', label: 'Back' }], end: [{ id: 'check', label: 'Check', busy }, { id: 'go', label: 'Publish', tone: 'primary', disabled: busy }], pinned: false })
+  await run('toolbar: a button starts to work', host => {
+    const bar = actionBar(buttons(false))
+    host.append(said(), bar, under())
+    return () => bar.update(buttons(true))
+  })
+  await run('toolbar: a reason appears before the buttons', host => {
+    const bar = actionBar(buttons(false))
+    host.append(said(), bar, under())
+    return () => bar.update({ ...buttons(false), reason: 'Enter the six digits.' })
   })
   return out
 }

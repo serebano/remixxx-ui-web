@@ -1,5 +1,24 @@
 export const releases = [
   {
+    "version": "2.156.0",
+    "build": 238,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "controls",
+        "component": "ActionBar",
+        "summary": "A button that starts to work keeps its width: the mark takes the place of its picture, or stands over its words, which keep their room unseen. A reason that appears moves neither the buttons nor their group. Before, the button grew by 20 px and the group moved."
+      },
+      {
+        "kind": "updated",
+        "page": "guide",
+        "component": "Rules",
+        "summary": "The check that nothing drawn moves now covers the composer of a chat (a reply starts, a reply ends, Send held back), the line beside Send and the action bar: thirteen cases, all still."
+      }
+    ]
+  },
+  {
     "version": "2.155.0",
     "build": 237,
     "date": "2027-01-02",

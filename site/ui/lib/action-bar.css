@@ -13,7 +13,12 @@
 }
 /* Pinned: it stays at the lower edge of the page that scrolls under it. A host on another surface sets the colour. */
 .ui-actions[data-pinned] { position: sticky; inset-block-end: 0; z-index: 1; background: var(--ui-actions-surface, var(--rx-bg)) }
-.ui-actions-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ui-gap); min-inline-size: 0; margin-inline-start: auto }
+/* It takes the room that is left, so a reason that appears moves neither it nor its buttons. */
+.ui-actions-end { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ui-gap); min-inline-size: 0 }
+/* A button that works is as wide as before: the mark stands over its words. */
+.r-button[data-busy=over] { position: relative }
+.r-button[data-busy=over] > .ui-spin { position: absolute; inset: 0; margin: auto }
+.r-button[data-busy=over] > .ui-actions-words, .r-button[data-busy=over] > :where(kbd):not(.z) { visibility: hidden }
 .ui-actions-reason { margin: 0; min-inline-size: 0; color: var(--ui-subtle); font: var(--ui-detail); overflow-wrap: anywhere }
 .ui-actions-reason:empty { display: none }
 /* A ghost button at the start has no edge: its text lines up with the page. */
