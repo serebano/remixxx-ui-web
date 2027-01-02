@@ -40,8 +40,8 @@ test('the counts of added and removed lines are words: 4.5 to 1 on a light and o
 })
 
 test('in a bar the button of a filter with several choices keeps the room of its arrow', () => {
-  assert.match(css('ui.css'), /& \.r-select > :is\(select, button\.r-field\) \{ padding-inline: 9px 28px;/)
-  assert.ok(css('ui.css').indexOf('& .r-select > :is(select, button.r-field) {') > css('ui.css').indexOf('& .r-field { padding-inline: 9px }'), 'after the rule for every field of a bar')
+  assert.match(css('ui.css'), /& \.r-select > select:not\(\.z\), & \.r-select > button\.r-field \{ padding-inline: 9px 28px;/)
+  assert.ok(css('ui.css').indexOf('& .r-select > button.r-field { padding-inline: 9px 28px') > css('ui.css').indexOf('& .r-field { padding-inline: 9px }'), 'after the rule for every field of a bar')
 })
 
 test('a stat tile with a value in words is as high as one with a figure', () => {
@@ -53,7 +53,7 @@ test('nothing drawn moves for a loading sign or a late answer: the rules that ho
   assert.match(css('mark.css'), /\[data-leaving="over"\] \{ position: absolute !important;/, 'a mark that leaves over content is out of the flow')
   assert.match(css('welcome.css'), /\.ui-welcome-primary-words > \.ui-spin \{ position: absolute;/, 'the ring of the main action takes no room')
   assert.match(css('welcome.css'), /\.ui-welcome-primary-sign\[data-kept\] \{ visibility: hidden \}/, 'its arrow keeps its room while it works')
-  assert.match(css('column-list.css'), /\.ui-columns\[data-look=plain\] \.ui-col-wait \{ block-size: 1lh; align-content: center \}/, 'a row on its way is as high as a row')
+  assert.match(css('column-list.css'), /\.ui-columns\[data-density=compact\] \.ui-col-wait \{ block-size: 1lh; align-content: center \}/, 'a row on its way is as high as a row')
   const check = readFileSync(new URL('./ui-checks/no-shift.mjs', import.meta.url), 'utf8')
   for (const name of ['area sign, then content of the same box', 'main action: idle, then busy', 'list: refresh with its rows in place', 'list: the same number of rows arrives', 'tabs: another tab is chosen', 'log: new lines arrive while it is read']) assert.ok(check.includes("'" + name + "'"), name)
   assert.match(check, /type: 'layout-shift'/)

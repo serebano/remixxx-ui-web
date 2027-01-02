@@ -44,7 +44,7 @@ export const releases = [
         "kind": "updated",
         "page": "collections",
         "component": "ColumnList",
-        "summary": "In the plain look a row on its way is as high as a row, so nothing under the list moves when the rows arrive."
+        "summary": "A compact row on its way is as high as a row, so nothing under the list moves when the rows arrive."
       },
       {
         "kind": "new",
