@@ -29,7 +29,7 @@ code { font: var(--ui-mono) }
   font: var(--ui-small); text-align: left;
 }
 .find kbd { margin-left: auto; font: var(--ui-detail) }
-.nav { overflow: auto; flex: 1; min-height: 0; scrollbar-width: thin; padding-bottom: 8px }
+.nav { overflow: auto; flex: 1; min-height: 0; scrollbar-width: thin; margin-inline: -4px; padding: 0 4px 8px }
 .nav > .r-nav { display: flex; margin-bottom: var(--ui-row-gap) }
 .nav .r-nav svg { color: color-mix(in srgb,var(--ui-ink) 85%, transparent) }
 .rx2 .r-badge[data-release] {

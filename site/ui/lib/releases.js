@@ -1,5 +1,30 @@
 export const releases = [
   {
+    "version": "2.158.0",
+    "build": 240,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "collections",
+        "component": "ListDetail",
+        "summary": "The list keeps room of its own: a chosen row is 12 from the line that divides it from the detail, its scroll bar included, and a row that reaches out of its column is no longer cut at the start. Before, the row touched the line. --ui-list-detail-gap sets another room at the line. Consumers: remove a gap of your own beside the line."
+      },
+      {
+        "kind": "updated",
+        "page": "forms",
+        "component": "RadioGroup",
+        "summary": "A row of choices stays inside its column, with 12 of room beside the circle and at the end and 8 above and below, so a scrolling parent no longer cuts its fill and corners. The chosen row has the fill of the row under the pointer, and the focus ring is around the whole row. Consumers: the circle now stands 12 inside the column."
+      },
+      {
+        "kind": "new",
+        "page": "guide",
+        "component": "Rules",
+        "summary": "A coloured state never touches the edge of its column, a line or a clip. ui-checks/state-room.mjs measures every chosen row and button of the explorer in Chrome, light and dark, wide and narrow, and ui-checks/pane-gap.mjs the room between a pane and its dividing line in both directions."
+      }
+    ]
+  },
+  {
     "version": "2.157.0",
     "build": 239,
     "date": "2027-01-02",

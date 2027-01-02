@@ -1,6 +1,6 @@
 # Remixxx UI
 
-Version 2.157.0 · build 239 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
+Version 2.158.0 · build 240 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
 
 A browser library with native DOM elements, ES modules, TypeScript declarations and system fonts. The DOM entries have no runtime dependencies, telemetry, accounts or network clients. Only the React entries require React 19.
 
@@ -21,7 +21,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.157.0.tgz](https://ui.remi.xxx/remixxx-ui-2.157.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.158.0.tgz](https://ui.remi.xxx/remixxx-ui-2.158.0.tgz).
 <!-- install:end -->
 
 The same file can be downloaded from [the explorer](https://ui.remi.xxx/#changelog) and installed from disk.
@@ -592,7 +592,7 @@ All values are custom properties in `tokens.css`. Override them on the `rx2` ele
 
 ## What an app ships
 
-Sizes of 2.157.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
+Sizes of 2.158.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
 
 | The app imports | Size |
 |---|---|
@@ -1019,6 +1019,7 @@ Import from `@remixxx/ui/react`. Put the controls inside an `rx2` container with
   - A menu with a search field draws at most `search.most` items (200) and says how many more there are; typing looks through all. A list of things in a menu is rows with a `glyph`, the name, a quiet `hint` under it, `checked` for the chosen one, in groups, with `search` from about eight rows on. A long `detail` or `shortcut` at the end of a row shortens first and is gone before the name loses a letter.
   - A line chart draws at most four points for each pixel of its width (`thin` of `@remixxx/ui/chart-samples`), and the table of a series longer than 500 is made when it is opened.
   - `PLAYWRIGHT_PATH=<playwright-core> node site/ui-checks/speed.mjs --check` measures the parts in Chrome with 100, 1,000 and 50,000 rows (first drawing, one changed row, a new order, frames while scrolling, elements, memory, layouts at rest) against `speed-budget.json`. `site/ui-speed.test.mjs` holds what needs no browser.
+- A coloured state keeps its room: the fill of a chosen, pressed or pointed row never touches the edge of its column, a dividing line or a parent that clips. A part that scrolls rows keeps room for them inside itself, as the list of `listDetail` does (12 on both sides, and 12 from a chosen row to the line; `--ui-list-detail-gap`). `node site/ui-checks/state-room.mjs` measures every chosen state of the explorer in Chrome and `node site/ui-checks/pane-gap.mjs` the room at a dividing line.
 - Nothing drawn moves: a loading sign or a late answer never moves what is already on screen. A sign stands in room that is kept for it or over the content, rows on their way are as high as the rows to come, and a button keeps its words in place while it works. `node site/ui-checks/no-shift.mjs` puts parts of the library through such a change in Chrome and fails on any layout shift the browser reports; add a case there with every part that waits.
 - One loading sign: `Spinner` (the mark of the library) is the only sign of waiting without a measure, one per area, in its middle. For a page or an area use `Loading` from `@remixxx/ui/react` (`loading(label)` in the plain form) or `spinner({ label, area: true })`: the mark is 32 px and stands in the middle of the space it is given, with its label spoken. Beside words the mark stays small (12 to 17 px). Show nothing for work under 300 ms, and keep the old content on a refresh. A progress bar is for work with a real number; without a value `progress` and the wizard draw the mark in its place. `Skeleton` and `SkeletonText` remain for other products and are not for Remixxx surfaces.
 - `SkeletonText` is a labelled loading region. Pair a `StatusDot` with visible text or an accessible label. `Kbd` displays a shortcut. `useScrollFade` and `ScrollFade` mark the edge of a scrolled panel.
