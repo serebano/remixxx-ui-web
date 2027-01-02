@@ -61,13 +61,13 @@ export function PasswordField({ className = "", ...props }) {
     return _jsx("input", { ...props, type: "password", className: "r-field " + className, "data-component": "Field", "data-variant": "form" });
 }
 const Mark = /* @__PURE__ */ react(markDefinition, { createElement, useId, useLayoutEffect, useState, useSyncExternalStore });
-export function Spinner({ label }) {
+export function Spinner({ label, decorative, role = "status" }) {
     // A span where the plain form has a div: it may stand in a paragraph, and in server markup a div would end that.
-    return _jsx("span", { className: "rd-inline-host", children: _jsxs("span", { className: "rk-row", role: "status", children: [_jsx(Mark, { size: 17, state: "working", className: "ui-spin rk-spin" }), label] }) });
+    return _jsx("span", { className: "rd-inline-host", children: _jsxs("span", { className: "rk-row", role: decorative || role === "none" ? undefined : "status", "aria-hidden": decorative || undefined, children: [_jsx(Mark, { size: 17, state: "working", className: "ui-spin rk-spin" }), decorative ? null : label] }) });
 }
 /** The one loading sign of a page or an area: the mark, 32 px, in the middle of the space it is given. The label is spoken. */
-export function Loading({ label }) {
-    return _jsx("span", { className: "rd-inline-host", children: _jsxs("span", { className: "rk-loading", role: "status", children: [_jsx(Mark, { size: 32, state: "working", className: "ui-spin rk-spin" }), _jsx("span", { className: "rd-said", children: label })] }) });
+export function Loading({ label, decorative, role = "status" }) {
+    return _jsx("span", { className: "rd-inline-host", children: _jsxs("span", { className: "rk-loading", role: decorative || role === "none" ? undefined : "status", "aria-hidden": decorative || undefined, children: [_jsx(Mark, { size: 32, state: "working", className: "ui-spin rk-spin" }), decorative ? null : _jsx("span", { className: "rd-said", children: label })] }) });
 }
 export function Toggle({ label, checked, onChange, controlOnly, disabled }) {
     const input = useRef(null);
@@ -524,7 +524,7 @@ const tileColors = {
  * `leading` puts one visual (a ring, a meter) before the figure. `compact` is for tiles inside a card,
  * such as the numbers of a running job.
  */
-export function StatTile({ label, value, detail, icon, leading, compact = false, tone = "default", className }) {
+export function StatTile({ label, value, detail, icon, leading, compact = false, quiet = false, tone = "default", className }) {
     const title = icon ? _jsxs("span", { className: "rd-label-icon", children: [icon, label] }) : label;
     const figure = tileColors[tone] ? _jsx("span", { style: { color: tileColors[tone] }, children: value }) : value;
     const accessory = leading ? _jsx("div", { className: "rd-leading", children: leading }) : undefined;
@@ -534,6 +534,7 @@ export function StatTile({ label, value, detail, icon, leading, compact = false,
             className: className ? props.className + " " + className : props.className,
             "data-leading": accessory ? "" : undefined,
             "data-size": compact ? "compact" : undefined,
+            "data-quiet": quiet ? "" : undefined,
         } : props;
         return createElement(tag, attributes, ...children);
     });

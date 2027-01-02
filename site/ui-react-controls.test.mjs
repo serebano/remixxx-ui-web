@@ -474,6 +474,13 @@ test('several actions of a card, a page header and a surface stand in one group,
   assert.match(html('RXSettingInset', { children: 'x' }), /^<div data-inset="" data-component="SettingInset">x<\/div>$/)
   assert.match(css, /> \[data-inset\] \.ui-facts > \.ui-facts-list \{ grid-template-columns: max-content minmax\(0, 1fr\) auto; gap: 6px 16px/)
   assert.match(css, /> \[data-inset\] \.ui-facts > \.ui-facts-list > \.ui-fact > \.ui-fact-value \{ grid-column: 2; max-width: none; margin: 0; color: var\(--rx-text\); font: inherit; text-align: start \}/)
+  // A spinner beside words that already say it is not announced; a tile may hold a value in words.
+  assert.match(html('Spinner', { label: 'Saving' }), /<span class="rk-row" role="status">/)
+  assert.match(html('Spinner', { decorative: true, label: 'Saving' }), /<span class="rk-row" aria-hidden="true"><span class="ui-mark ui-spin rk-spin"[^]*<\/svg><\/span><\/span><\/span>$/, 'no role, and no words')
+  assert.ok(!html('Spinner', { label: 'Saving', role: 'none' }).includes('role='))
+  assert.ok(!html('Loading', { decorative: true }).includes('role=') && html('Loading', { decorative: true }).includes('aria-hidden="true"'))
+  assert.match(html('StatTile', { label: 'Visits', value: 'Not counted yet', quiet: true }), /data-quiet=""/)
+  assert.ok(!html('StatTile', { label: 'Visits', value: '12' }).includes('data-quiet'))
   // A filter with several choices: a button drawn as a select that says the choice, by name for a screen reader.
   const areas = { label: 'Areas', all: 'All areas', options: [{ id: 'hub', label: 'Hub' }, { id: 'model', label: 'Model' }, 'sites'], onChange() {} }
   assert.match(html('FilterChoices', { ...areas, values: [] }), /<span class="r-select" data-component="FilterChoices"><button type="button" class="r-field" aria-label="Areas: All areas">All areas<\/button><svg/)

@@ -1,6 +1,6 @@
 # Remixxx UI
 
-Version 2.153.0 · build 235 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
+Version 2.154.0 · build 236 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
 
 A browser library with native DOM elements, ES modules, TypeScript declarations and system fonts. The DOM entries have no runtime dependencies, telemetry, accounts or network clients. Only the React entries require React 19.
 
@@ -21,7 +21,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.153.0.tgz](https://ui.remi.xxx/remixxx-ui-2.153.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.154.0.tgz](https://ui.remi.xxx/remixxx-ui-2.154.0.tgz).
 <!-- install:end -->
 
 The same file can be downloaded from [the explorer](https://ui.remi.xxx/#changelog) and installed from disk.
@@ -588,7 +588,7 @@ All values are custom properties in `tokens.css`. Override them on the `rx2` ele
 
 ## What an app ships
 
-Sizes of 2.153.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
+Sizes of 2.154.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
 
 | The app imports | Size |
 |---|---|
@@ -991,6 +991,7 @@ const plot = <GroupedColumns {...jobs} />
 
 - `stacked` sums the measured values on the left scale. An entirely missing slot has no total. The DOM form also accepts `values` and `comparison` for a two-part stack.
 - `overlayLine` follows the slot centers and skips nulls. It affects the automatic scale and takes no column space. `target` draws a labeled horizontal line on that scale. Include both and the totals when setting an explicit React domain.
+- `legendInset={false}` centres the legend over the plot, between the axes. A band takes `radius` for its corners, 4 unless given.
 - `bands` use zero-based boundaries from the start of `from` up to, excluding, `to`. Fractional boundaries work for part of an hour. Each label appears once in the legend and inside bands with enough room. `showLabel: false` keeps it out of a band. Bands have 4 px corners.
 - `partialIndex` marks the current zero-based slot: its column is lighter, and a dashed line stands in its middle. `partialMarker: { at, label }` places that line at the exact moment, in slots from the start (14.53 is 14:32 on a day of hours), and writes the word beside it; no word appears by itself. `partialMarker: false` removes the line and keeps the lighter column. The line needs no `partialIndex`. A day labeled 00:00 through 23:00 has six-hour ticks ending at 24:00 where space allows. Daily plots show the first, middle and last dates.
 - `AreaChart` keeps its smooth default. Use `smooth={false}` for straight segments. React `Trend`, DOM `chart` of kind area or line, and `sparkline(label, values, 'line', options)` already draw straight segments and accept `smooth: false`. Set `partialIndex` to dash the incoming segment and mark its endpoint and time. Null leaves a gap by default.
@@ -1008,6 +1009,7 @@ Import from `@remixxx/ui/react`. Put the controls inside an `rx2` container with
 - Keep `isOpen` and `onOpenChange` on `Dropdown`. Add `DropdownTrigger`, a labelled `DropdownPopover` and `DropdownItem` children. Optional `DropdownGroup` and `DropdownDivider` organize the menu. Give each choice in a single-selection group a boolean `selected` prop.
 - Set `isOpen`, `onOpenChange` and an accessible label on `Drawer`. Use `placement="start"` or `"end"`. Put the title in `DrawerHeader` and scrollable content in `DrawerBody`. Keep nested dialogs within that content.
 - Mount one `Toaster` per document. Use `toast.info`, `toast.success`, `toast.error` and `toast.dismiss`. Reuse an ID to update the current notice. For a persistent message, set `duration` to `Infinity` and keep dismissal available.
+- Nothing drawn moves: a loading sign or a late answer never moves what is already on screen. A sign stands in room that is kept for it or over the content, rows on their way are as high as the rows to come, and a button keeps its words in place while it works. `node site/ui-checks/no-shift.mjs` puts parts of the library through such a change in Chrome and fails on any layout shift the browser reports; add a case there with every part that waits.
 - One loading sign: `Spinner` (the mark of the library) is the only sign of waiting without a measure, one per area, in its middle. For a page or an area use `Loading` from `@remixxx/ui/react` (`loading(label)` in the plain form) or `spinner({ label, area: true })`: the mark is 32 px and stands in the middle of the space it is given, with its label spoken. Beside words the mark stays small (12 to 17 px). Show nothing for work under 300 ms, and keep the old content on a refresh. A progress bar is for work with a real number; without a value `progress` and the wizard draw the mark in its place. `Skeleton` and `SkeletonText` remain for other products and are not for Remixxx surfaces.
 - `SkeletonText` is a labelled loading region. Pair a `StatusDot` with visible text or an accessible label. `Kbd` displays a shortcut. `useScrollFade` and `ScrollFade` mark the edge of a scrolled panel.
 - `CommandPalette` takes the host's result list and invokes the selected item's action. The host owns the search and permissions. `Choices` supports radio groups and tabs. For tabs supply a panel ID and label the panel with the active tab ID. `DateRangeControls` accepts the host’s calendar, date fields and locale.

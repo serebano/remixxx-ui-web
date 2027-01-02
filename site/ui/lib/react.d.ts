@@ -7,12 +7,18 @@ import { type TimelineOptions } from "./timeline.js";
 export type { TimelineRow } from "./timeline.js";
 export declare function useControl<T extends Element, H extends HTMLElement = HTMLSpanElement>(revision: string, create: () => T, sync?: (control: T) => void): RefObject<H | null>;
 export declare function PasswordField({ className, ...props }: Omit<ComponentPropsWithRef<"input">, "type" | "value" | "defaultValue">): import("react").JSX.Element;
-export declare function Spinner({ label }: {
-    label: string;
+export declare function Spinner({ label, decorative, role }: {
+    label?: string;
+    /** Beside words that already say it: hidden from assistive technology, so nothing is announced. */
+    decorative?: boolean;
+    /** 'status' is announced when it appears; 'none' leaves that to a live region around it. @default 'status' */
+    role?: "status" | "none";
 }): import("react").JSX.Element;
 /** The one loading sign of a page or an area: the mark, 32 px, in the middle of the space it is given. The label is spoken. */
-export declare function Loading({ label }: {
-    label: string;
+export declare function Loading({ label, decorative, role }: {
+    label?: string;
+    decorative?: boolean;
+    role?: "status" | "none";
 }): import("react").JSX.Element;
 export declare function Toggle({ label, checked, onChange, controlOnly, disabled }: {
     label: string;
@@ -325,13 +331,15 @@ export type TileTone = "default" | "good" | "warn" | "bad";
  * `leading` puts one visual (a ring, a meter) before the figure. `compact` is for tiles inside a card,
  * such as the numbers of a running job.
  */
-export declare function StatTile({ label, value, detail, icon, leading, compact, tone, className }: {
+export declare function StatTile({ label, value, detail, icon, leading, compact, quiet, tone, className }: {
     label: string;
     value: ReactNode;
     detail?: ReactNode;
     icon?: ReactNode;
     leading?: ReactNode;
     compact?: boolean;
+    /** A value in words, as 'Not counted yet': quiet type in the place and on the line of a figure, so the tiles of a row stay level. */
+    quiet?: boolean;
     tone?: TileTone;
     className?: string;
 }): ReactNode;

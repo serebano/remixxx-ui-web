@@ -13,6 +13,7 @@ export function intervals({stacked, partialIndex, partialMarker, bands = [], tar
     && (partialMarker.label === undefined || named(partialMarker))), 'partial marker')
   const marker = given ? partialMarker : partialMarker === false || partialIndex === undefined ? undefined : {}
   check(bands.every?.(b => b?.showLabel === undefined || typeof b.showLabel === 'boolean') ?? true, 'band')
+  check(bands.every?.(b => b?.radius === undefined || Number.isFinite(b.radius) && b.radius >= 0) ?? true, 'band')
   check(Array.isArray(bands) && bands.every(b => named(b) && Number.isFinite(b.from) && Number.isFinite(b.to)
     && b.from >= 0 && b.from < b.to && b.to <= count), 'band')
   check(target === undefined || (named(target) && Number.isFinite(target.value)), 'target')

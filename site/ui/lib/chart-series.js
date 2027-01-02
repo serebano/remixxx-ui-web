@@ -79,6 +79,7 @@ export function seriesPlot(root, d, reading) {
     const shade = box('band', el('span','',band.showLabel === false ? '' : band.label))
     shade.setAttribute('aria-hidden','true')
     shade.style.setProperty('--rc-word', (band.label.length+1)*.65+'em')
+    if (band.radius !== undefined) shade.style.borderRadius = band.radius+'px'
     Object.assign(shade.style,{left:band.from/n*100+'%',width:(band.to-band.from)/n*100+'%'})
     frame.prepend(shade)
   }

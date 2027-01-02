@@ -66,14 +66,20 @@ export function PasswordField({ className = "", ...props }:
 
 const Mark: (props: MarkOptions) => import("react").JSX.Element = /* @__PURE__ */ react(markDefinition, { createElement, useId, useLayoutEffect, useState, useSyncExternalStore });
 
-export function Spinner({ label }: { label: string }) {
+export function Spinner({ label, decorative, role = "status" }: {
+  label?: string;
+  /** Beside words that already say it: hidden from assistive technology, so nothing is announced. */
+  decorative?: boolean;
+  /** 'status' is announced when it appears; 'none' leaves that to a live region around it. @default 'status' */
+  role?: "status" | "none";
+}) {
   // A span where the plain form has a div: it may stand in a paragraph, and in server markup a div would end that.
-  return <span className="rd-inline-host"><span className="rk-row" role="status"><Mark size={17} state="working" className="ui-spin rk-spin" />{label}</span></span>;
+  return <span className="rd-inline-host"><span className="rk-row" role={decorative || role === "none" ? undefined : "status"} aria-hidden={decorative || undefined}><Mark size={17} state="working" className="ui-spin rk-spin" />{decorative ? null : label}</span></span>;
 }
 
 /** The one loading sign of a page or an area: the mark, 32 px, in the middle of the space it is given. The label is spoken. */
-export function Loading({ label }: { label: string }) {
-  return <span className="rd-inline-host"><span className="rk-loading" role="status"><Mark size={32} state="working" className="ui-spin rk-spin" /><span className="rd-said">{label}</span></span></span>;
+export function Loading({ label, decorative, role = "status" }: { label?: string; decorative?: boolean; role?: "status" | "none" }) {
+  return <span className="rd-inline-host"><span className="rk-loading" role={decorative || role === "none" ? undefined : "status"} aria-hidden={decorative || undefined}><Mark size={32} state="working" className="ui-spin rk-spin" />{decorative ? null : <span className="rd-said">{label}</span>}</span></span>;
 }
 
 export function Toggle({ label, checked, onChange, controlOnly, disabled }: {
@@ -803,8 +809,10 @@ const tileColors: Record<TileTone, string | undefined> = {
  * `leading` puts one visual (a ring, a meter) before the figure. `compact` is for tiles inside a card,
  * such as the numbers of a running job.
  */
-export function StatTile({ label, value, detail, icon, leading, compact = false, tone = "default", className }: {
+export function StatTile({ label, value, detail, icon, leading, compact = false, quiet = false, tone = "default", className }: {
   label: string; value: ReactNode; detail?: ReactNode; icon?: ReactNode; leading?: ReactNode; compact?: boolean;
+  /** A value in words, as 'Not counted yet': quiet type in the place and on the line of a figure, so the tiles of a row stay level. */
+  quiet?: boolean;
   tone?: TileTone; className?: string;
 }) {
   const title = icon ? <span className="rd-label-icon">{icon}{label}</span> : label;
@@ -816,6 +824,7 @@ export function StatTile({ label, value, detail, icon, leading, compact = false,
       className: className ? props.className + " " + className : props.className,
       "data-leading": accessory ? "" : undefined,
       "data-size": compact ? "compact" : undefined,
+      "data-quiet": quiet ? "" : undefined,
     } : props;
     return createElement(tag, attributes, ...children);
   });

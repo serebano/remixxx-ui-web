@@ -89,6 +89,10 @@
 .ui-welcome-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
 .ui-welcome-primary { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding: 8px 16px; border-radius: 11px; background: var(--ui-welcome-fill, var(--rx-action)); color: #fff; font: 590 15px/20px var(--ui-font); text-align: center; cursor: default }
 .ui-welcome-primary:hover { filter: brightness(1.06) }
+.ui-welcome-primary-words { position: relative }
+.ui-welcome-primary-words > .ui-spin { position: absolute; inset-block-start: calc(50% - 7px); inset-inline-end: calc(100% + 10px) }
+.ui-welcome-primary-sign { display: inline-flex; flex: none }
+.ui-welcome-primary-sign[data-kept] { visibility: hidden }
 .ui-welcome-primary[aria-disabled=true] { opacity: .45 }
 .ui-welcome-error { margin: 0; color: var(--ui-welcome-rose, var(--rx-danger)); font: 400 13px/18px var(--ui-font) }
 .ui-welcome-error[hidden] { display: none }

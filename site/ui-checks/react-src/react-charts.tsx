@@ -327,8 +327,8 @@ function Plot({ columns, names, ...props }: ColumnsProps & { columns: boolean })
               return <text key={i} x={pos} y={h-6+dy} textAnchor={anchor} textLength={fit ? room : undefined}
                 lengthAdjust={fit ? "spacingAndGlyphs" : undefined}>{i && !last && text.length > 13 ? text.slice(0,12)+"…" : text}</text>;
             })}
-            {bands.map(({from,to,label,showLabel},i) => <g key={i}>
-              <rect x={left+from*step} y={6} width={(to-from)*step} height={h-bottom-6} rx={4} fill="var(--ui-stroke)"/>
+            {bands.map(({from,to,label,showLabel,radius = 4},i) => <g key={i}>
+              <rect x={left+from*step} y={6} width={(to-from)*step} height={h-bottom-6} rx={radius} fill="var(--ui-stroke)"/>
               {showLabel !== false && (to-from)*step >= textWidth(label)+10 && <text x={left+(from+to)*step/2} y={(h-bottom)/2+7} textAnchor="middle">{label}</text>}
             </g>)}
             {running !== undefined && <line x1={running} x2={running} y1={2} y2={h-bottom} stroke="var(--ui-tertiary)" strokeDasharray="2 3"/>}
@@ -368,7 +368,8 @@ function Plot({ columns, names, ...props }: ColumnsProps & { columns: boolean })
         </div>
       </div>}
     {legend && !(rows && available) && <div className="rd-plot-legend" data-inset={indent === undefined ? undefined : ""}
-      style={indent === undefined ? undefined : {paddingInlineStart:indent}}>{lines.map((s,i) =>
+      // Not inset by choice: it stands in the middle of the plot, between the axes, not of the whole figure.
+      style={indent !== undefined ? {paddingInlineStart:indent} : legendInset === false ? {paddingInlineStart:left,paddingInlineEnd:right} : undefined}>{lines.map((s,i) =>
       <span key={i}><i className={i === series.length && overlayLine?.symbol !== "square" ? "rd-overlay" : undefined} style={{backgroundColor:paint(s,i)}}/>{s.label}</span>)}
       {info.keys.map(key => <span key={key}><i className="rd-span-key" style={{backgroundColor:"var(--ui-stroke)"}}/>{key}</span>)}</div>}
   </div>;

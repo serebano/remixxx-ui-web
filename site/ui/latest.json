@@ -1,40 +1,58 @@
 {
   "name": "@remixxx/ui",
-  "version": "2.153.0",
-  "build": 235,
+  "version": "2.154.0",
+  "build": 236,
   "date": "2027-01-02",
-  "package": "https://ui.remi.xxx/remixxx-ui-2.153.0.tgz",
+  "package": "https://ui.remi.xxx/remixxx-ui-2.154.0.tgz",
   "changelog": "https://ui.remi.xxx/#changelog",
   "changes": [
     {
       "kind": "updated",
-      "page": "wizard",
-      "component": "WelcomeLayout",
-      "summary": "back takes disabled: the way back keeps its place and its name while a step works, is said as unavailable and calls nothing."
-    },
-    {
-      "kind": "updated",
-      "page": "chat",
-      "component": "Thread",
-      "summary": "onCopy may answer with a promise: the button says Copied only after it gives true, and not at all on false or a failure."
-    },
-    {
-      "kind": "new",
       "page": "controls",
       "component": "FilterChoices",
-      "summary": "A filter with several choices at once, as the areas of a log: a button drawn as a select and a menu that stays open while items are checked, with All as its first item."
+      "summary": "In a bar its button keeps the room of the arrow, so the arrow no longer lies over the words."
     },
     {
       "kind": "updated",
-      "page": "monitoring",
-      "component": "LogList",
-      "summary": "Two more levels: notice with the circled i, and fault with the stop sign and its text in the colour of danger. Both are said in words."
+      "page": "feedback",
+      "component": "Spinner",
+      "summary": "decorative hides it from assistive technology beside words that already say what goes on, and role chooses status, img or none. Spinner and Loading of the React entry take decorative and role too."
     },
     {
       "kind": "updated",
       "page": "forms",
-      "component": "Settings",
-      "summary": "New RXSettingInset for free content of a card; a FactList in it keeps label and value side by side and is no longer bent by the rule for the values of rows."
+      "component": "Switch",
+      "summary": "A disabled switch is as dim as every disabled control, .4 in place of .6."
+    },
+    {
+      "kind": "updated",
+      "page": "monitoring",
+      "component": "GroupedColumns,AreaChart",
+      "summary": "legendInset false centres the legend over the plot, between the axes, and a band takes radius for its corners."
+    },
+    {
+      "kind": "updated",
+      "page": "monitoring",
+      "component": "StatTile",
+      "summary": "quiet draws a value in words, as Not counted yet, in quiet type on the line of a figure, so the tiles of a row stay level."
+    },
+    {
+      "kind": "updated",
+      "page": "wizard",
+      "component": "WelcomeActions",
+      "summary": "The words of the main action keep their place when it starts to work: the ring takes no room and the arrow keeps its room unseen."
+    },
+    {
+      "kind": "updated",
+      "page": "collections",
+      "component": "ColumnList",
+      "summary": "A compact row on its way is as high as a row, so nothing under the list moves when the rows arrive."
+    },
+    {
+      "kind": "new",
+      "page": "guide",
+      "component": "Rules",
+      "summary": "Nothing drawn moves for a loading sign or a late answer. ui-checks/no-shift.mjs puts parts through such a change in Chrome and fails on any layout shift."
     }
   ]
 }
