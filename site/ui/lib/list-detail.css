@@ -18,7 +18,8 @@
 @container ui-list-detail (max-width: 899.98px) {
   /* The detail takes the whole place. The list stays laid out under it, unseen and out of reach, so it keeps its scrolling. */
   .rx2 .ui-list-detail[data-open] > .ui-list-detail-panes { grid-template-columns: minmax(0, 1fr); transition: none }
-  .rx2 .ui-list-detail[data-open] .ui-list-detail-list { visibility: hidden; margin-inline-end: -12px }
+  .rx2 .ui-list-detail[data-open] .ui-list-detail-list { visibility: hidden }
+  .rx2 .ui-list-detail[data-open] > .ui-list-detail-panes > .ui-list-detail-list { margin-inline-end: -12px }
   .rx2 .ui-list-detail[data-open] .ui-list-detail-detail { grid-area: 1 / 1; border-inline-start: 0 }
   .rx2 .ui-list-detail[data-open] .ui-list-detail-bar { display: flex }
 }
