@@ -1,6 +1,6 @@
 # Remixxx UI
 
-Version 2.155.0 · build 237 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
+Version 2.156.0 · build 238 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
 
 A browser library with native DOM elements, ES modules, TypeScript declarations and system fonts. The DOM entries have no runtime dependencies, telemetry, accounts or network clients. Only the React entries require React 19.
 
@@ -21,7 +21,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.155.0.tgz](https://ui.remi.xxx/remixxx-ui-2.155.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.156.0.tgz](https://ui.remi.xxx/remixxx-ui-2.156.0.tgz).
 <!-- install:end -->
 
 The same file can be downloaded from [the explorer](https://ui.remi.xxx/#changelog) and installed from disk.
@@ -591,7 +591,7 @@ All values are custom properties in `tokens.css`. Override them on the `rx2` ele
 
 ## What an app ships
 
-Sizes of 2.155.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
+Sizes of 2.156.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
 
 | The app imports | Size |
 |---|---|

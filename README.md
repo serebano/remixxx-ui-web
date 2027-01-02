@@ -33,7 +33,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.155.0.tgz](https://ui.remi.xxx/remixxx-ui-2.155.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.156.0.tgz](https://ui.remi.xxx/remixxx-ui-2.156.0.tgz).
 <!-- install:end -->
 
 For plain HTML without a build tool, serve the [example](examples/index.html) from this checkout. An import map resolves the package name to the local files.
