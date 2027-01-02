@@ -87,3 +87,9 @@ test('a name keeps two fifths of its line: the words beside it give way and are 
     assert.equal(new RegExp(part.replace('.', '\\.') + ' \\{ flex: none').test(sheet), false, part + ' shrinks too')
   }
 })
+
+test('a part that scrolls gives its rows room: the body of a wizard step', () => {
+  assert.match(css('wizard.css'), /\.ui-wizard-body \{ min-block-size: 0; margin-inline: -12px; padding: var\(--ui-panel\) 12px; overflow: hidden auto \}/)
+  const check = readFileSync(new URL('./ui-checks/row-room.mjs', import.meta.url), 'utf8')
+  for (const word of ['item list', 'column list', 'tree', 'navigation', 'text button', 'choices', "'page'", "'wizard'", "'dialog'", 'list beside a detail', 'detail beside a list', '[320, 640]', "['light', 'dark']"]) assert.ok(check.includes(word), word)
+})

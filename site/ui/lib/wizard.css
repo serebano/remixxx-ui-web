@@ -78,8 +78,9 @@
 }
 .ui-wizard-heading { margin: 0; font: var(--ui-title); font-weight: 400; outline: none }
 .ui-wizard-hint { margin: calc(var(--ui-unit) * 1.5) 0 0; color: var(--ui-subtle) }
-/* Wider than its column by one unit on each side, so the focus ring of a field is not cut. */
-.ui-wizard-body { min-block-size: 0; margin-inline: calc(var(--ui-unit) * -1); padding: var(--ui-panel) var(--ui-unit); overflow: hidden auto }
+/* It scrolls, so it clips: it is wider than its column by 12 on each side, inside the margin of the page, so the focus ring of a
+   field and the fill of a row that reaches out of the column are whole. */
+.ui-wizard-body { min-block-size: 0; margin-inline: -12px; padding: var(--ui-panel) 12px; overflow: hidden auto }
 .ui-wizard-content[hidden] { display: none }
 
 /* The place of the bar and its hint is kept in every state, so nothing moves when work starts or ends. */

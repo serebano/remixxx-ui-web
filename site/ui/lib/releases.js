@@ -1,5 +1,24 @@
 export const releases = [
   {
+    "version": "2.160.0",
+    "build": 242,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "wizard",
+        "component": "Wizard",
+        "summary": "The body of a step scrolls, so it clips: it now has 12 of room on each side, inside the margin of the page, where it had 4. Before, the fill of a chosen row in a step was cut by 8 for an item list and by 4 for a plain column list. The column of the step stays where it was."
+      },
+      {
+        "kind": "new",
+        "page": "guide",
+        "component": "Rules",
+        "summary": "A row keeps its words on the line of its column and reaches out of it with its fill; every part that clips or scrolls gives it that room inside itself. ui-checks/row-room.mjs puts item lists, column lists, a tree, navigation rows, text buttons and choices into a page, a wizard, both panes of a list with a detail and a dialog, in Chrome, 320 and 640 wide, light and dark, points at every row, and fails when a fill is cut, has less than 8 to its content, or the words leave the line."
+      }
+    ]
+  },
+  {
     "version": "2.159.0",
     "build": 241,
     "date": "2027-01-02",
