@@ -103,6 +103,10 @@ export function overlays(self) {
           // Let Menu return focus and clear its expanded state before showing the editor.
           actions.get(id)?.(agent => queueMicrotask(() => {
             if (list && !list.signal.aborted && anchor.isConnected && !active) open(anchor, 'configure', agent)
+          }), name => queueMicrotask(() => {
+            // Another menu of the field, at its own button when that is in view.
+            const own = root.querySelector('button[data-fact="' + name + '"]:not([hidden])') || anchor
+            if (list && !list.signal.aborted && own.isConnected && !active) { own.focus({ preventScroll: true }); open(own, name) }
           }))
         } }
     }

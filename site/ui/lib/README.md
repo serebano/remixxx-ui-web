@@ -1,6 +1,6 @@
 # Remixxx UI
 
-Version 2.158.0 · build 240 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
+Version 2.159.0 · build 241 · [Workspace](https://ui.remi.xxx/) · [Component explorer](https://ui.remi.xxx/#playground) · [Changelog](https://ui.remi.xxx/#changelog)
 
 A browser library with native DOM elements, ES modules, TypeScript declarations and system fonts. The DOM entries have no runtime dependencies, telemetry, accounts or network clients. Only the React entries require React 19.
 
@@ -21,7 +21,7 @@ yarn add @remixxx/ui
 bun add @remixxx/ui
 ```
 
-For offline use, the archive of this version is [remixxx-ui-2.158.0.tgz](https://ui.remi.xxx/remixxx-ui-2.158.0.tgz).
+For offline use, the archive of this version is [remixxx-ui-2.159.0.tgz](https://ui.remi.xxx/remixxx-ui-2.159.0.tgz).
 <!-- install:end -->
 
 The same file can be downloaded from [the explorer](https://ui.remi.xxx/#changelog) and installed from disk.
@@ -106,7 +106,7 @@ Entries with code:
 | `@remixxx/ui/card-grid` | `cardGrid`: pictures with a name to choose from, such as templates or models. `look: 'frame'` puts a border around each card and a sentence under its name. |
 | `@remixxx/ui/toast` | `toast` and `toaster`: messages that update by ID, stack up to a limit and stay above dialogs. |
 | `@remixxx/ui/tooltip` | `tooltip`: a description on hover and keyboard focus, with an optional shortcut. |
-| `@remixxx/ui/menu` | `menu`: a menu on a button or at the pointer, with groups, check marks, shortcuts, switches, a stepper, states, typed actions, submenus and a search field, also in a submenu. `indent` on an item without a glyph leaves its room, so its label stands under the others. `layout: 'bar'` puts the items in one line on a capsule, each with its `char` (a character such as an emoji) or glyph, as the reactions to a message; `rows: 'large'` gives rows of 36. `align: 'center'` puts it on the middle of its button. `search.line: false` leaves out the line under the search field, and `'flush'` also the space. `pin` puts a pin with its own name and state at the end of an item. `preview` shows a sample of type in its colours before an item, `hintSize` sets the size of the descriptions (`'large'` gives such items roomy rows of 54, for a menu with a few places to choose from), and `labels: 'medium'` makes the labels one weight heavier, `keys: 'capsule'` puts the shortcuts on a capsule. `marks: 'chosen'` keeps room for a check mark only where one is shown, so a short menu is no wider than its rows. `ground: 'solid'` lets nothing of the page show through. |
+| `@remixxx/ui/menu` | `menu`: a menu on a button or at the pointer, with groups, check marks, shortcuts, switches, a stepper, states, typed actions, submenus and a search field, also in a submenu. `foot` holds items that stay in view at the end while the others scroll, as 'Open a folder…' under a long list: they are the last items for the keys and a search never hides them. `title` on an item is the whole of a label that may be cut, as the path of a folder. `indent` on an item without a glyph leaves its room, so its label stands under the others. `layout: 'bar'` puts the items in one line on a capsule, each with its `char` (a character such as an emoji) or glyph, as the reactions to a message; `rows: 'large'` gives rows of 36. `align: 'center'` puts it on the middle of its button. `search.line: false` leaves out the line under the search field, and `'flush'` also the space. `pin` puts a pin with its own name and state at the end of an item. `preview` shows a sample of type in its colours before an item, `hintSize` sets the size of the descriptions (`'large'` gives such items roomy rows of 54, for a menu with a few places to choose from), and `labels: 'medium'` makes the labels one weight heavier, `keys: 'capsule'` puts the shortcuts on a capsule. `marks: 'chosen'` keeps room for a check mark only where one is shown, so a short menu is no wider than its rows. `ground: 'solid'` lets nothing of the page show through. |
 | `@remixxx/ui/status-block` | `statusBlock`: what happened, what is still fine and what comes next, with actions, progress and a log. With `strip` it is one line above or below a pane, with its buttons at the end. |
 | `@remixxx/ui/progress` | `progress`: a bar with amounts, time left and Stop. |
 | `@remixxx/ui/log-block` | `logBlock`: one closed line that opens to a log. Long logs build only the rows in view. |
@@ -592,7 +592,7 @@ All values are custom properties in `tokens.css`. Override them on the `rx2` ele
 
 ## What an app ships
 
-Sizes of 2.158.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
+Sizes of 2.159.0 after bundling with esbuild 0.28.2, minified and compressed with gzip level 9. React is external.
 
 | The app imports | Size |
 |---|---|

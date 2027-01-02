@@ -78,3 +78,12 @@ test('a coloured state keeps its room: the list beside a detail, and a row of ch
   assert.match(inputs, /\.ri-choices:not\(\[data-grouped\]\) \.ri-choice:has\(> \.ri-radio:focus-visible\) \{ outline: 2px solid/)
   for (const name of ['state-room.mjs', 'pane-gap.mjs']) assert.ok(readFileSync(new URL('./ui-checks/' + name, import.meta.url), 'utf8').includes('getBoundingClientRect'), name)
 })
+
+test('a name keeps two fifths of its line: the words beside it give way and are cut', () => {
+  const keep = 'flex: 0 1 auto; min-inline-size: 0; max-inline-size: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap'
+  for (const [file, part] of [['tree.css', '.ui-tree-meta'], ['thread.css', '.ui-tool-meta'], ['resource-cards.css', '.ui-resources-job-detail'], ['capacity-cards.css', '.ui-capacity-reading']]) {
+    const sheet = css(file)
+    assert.ok(sheet.includes(part + ' { ' + keep + ';'), part)
+    assert.equal(new RegExp(part.replace('.', '\\.') + ' \\{ flex: none').test(sheet), false, part + ' shrinks too')
+  }
+})

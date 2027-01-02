@@ -646,7 +646,7 @@ function surface(h, self, m, entries, d, rows, label, busy, key, ground) {
       role: !check ? 'menuitem' : radio && !turns ? 'menuitemradio' : 'menuitemcheckbox', 'aria-checked': check ? String(!!on) : undefined, 'data-switch': turns ? '' : undefined,
       'aria-disabled': x.disabled ? 'true' : undefined, 'aria-haspopup': sub ? 'menu' : undefined,
       'aria-expanded': sub ? String(e.path[d] === x.id && !x.disabled) : undefined,
-      'data-tone': x.tone === 'danger' || x.tone === 'warning' ? x.tone : undefined, 'data-lines': x.hint != null ? '2' : undefined, title: bar ? x.label : undefined,
+      'data-tone': x.tone === 'danger' || x.tone === 'warning' ? x.tone : undefined, 'data-lines': x.hint != null ? '2' : undefined, title: bar ? x.label : x.title ?? undefined,
       ...(typed ? actionData(typed.action, typed.args) : null),
     },
       SIGN[state] ? sign(h, state) : x.glyph ? glyph(h, x.glyph, bar ? 20 : 16) : x.char != null ? h('span', { className: 'ui-menu-char', 'aria-hidden': 'true' }, x.char) : x.preview ? h('span', { className: 'ui-menu-preview', 'aria-hidden': 'true', style: { background: x.preview.background, color: x.preview.color } }, x.preview.text) : (x.swatch ?? x.dot) != null ? h('span', { className: 'ui-menu-dot', 'data-swatch': x.swatch != null ? '' : undefined, style: { background: x.swatch ?? x.dot } }) : x.indent && !bar ? h('span', { className: 'ui-menu-room' }) : null,
@@ -696,14 +696,18 @@ function surface(h, self, m, entries, d, rows, label, busy, key, ground) {
         : h('div', { className: 'ui-menu-label', 'data-end': '', role: 'none' }, h('span', { id: name, className: 'ui-menu-text' }, x.label), aside(x.action)),
       x.items.map(y => item(y, x.select === 'one')))
   })
+  // The foot: items that stay in view while the others scroll. They are the last rows for the keys, and no search hides them.
+  rows.body = rows.length
+  const foot = e.opts[d].foot?.length ? h('div', { key: 'foot', className: 'ui-menu-foot', role: 'none' }, e.opts[d].foot.map(x => item(x, false))) : null
   return h('div', {
-    key, id, className: 'ui-menu', role: 'menu', tabIndex: -1, 'aria-label': label, 'aria-describedby': notes.join(' ') || undefined, 'aria-busy': busy != null ? 'true' : undefined,
+    key, id, className: 'ui-menu', role: 'menu', 'data-foot': foot ? String(Math.min(3, rows.length - rows.body)) : undefined, tabIndex: -1, 'aria-label': label, 'aria-describedby': notes.join(' ') || undefined, 'aria-busy': busy != null ? 'true' : undefined,
     'data-level': String(d), 'data-ground': ground === 'solid' ? 'solid' : undefined, 'data-search': search ? search.line === 'flush' ? 'flush' : search.line === false ? 'plain' : '' : undefined, 'data-switches': rows.some(x => x.switch !== undefined) ? '' : undefined, 'data-layout': bar ? 'bar' : undefined, 'aria-orientation': bar ? 'horizontal' : undefined, onScroll: e.scrolled, onPointerLeave: e.left,
   },
     search ? searchField(h, { role: 'searchbox', 'aria-label': search.label || search.placeholder, placeholder: search.placeholder, 'aria-controls': id, tabIndex: 0, onChange: e.typed, onCompositionStart: e.typedStart, onCompositionEnd: e.typedEnd }) : null,
     body,
     busy != null ? h('div', { key: 'busy', className: 'ui-menu-note', 'aria-hidden': 'true' }, h('span', { className: 'ui-menu-spin' }), busy) : null,
-    search && !rows.length && busy == null ? h('div', { key: 'none', className: 'ui-menu-note', 'aria-hidden': 'true' }, search.empty) : null)
+    search && !rows.body && busy == null ? h('div', { key: 'none', className: 'ui-menu-note', 'aria-hidden': 'true' }, search.empty) : null,
+    foot)
 }
 
 export function view(p, h, self) {
@@ -724,10 +728,10 @@ export function view(p, h, self) {
       kids.push(surface(h, self, m, entries, d, rows, label, busy, key, o.ground))
       e.levels.push(rows)
       if (busy != null) spoken = busy
-      else if (search && !rows.length) spoken = search.empty
-      else if (search?.count && text) spoken = search.count(rows.filter((x, i) => !rows.aside[i] && !rows.pin[i]).length)
+      else if (search && !rows.body) spoken = search.empty
+      else if (search?.count && text) spoken = search.count(rows.filter((x, i) => i < rows.body && !rows.aside[i] && !rows.pin[i]).length)
       else if (!d) spoken = e.heard
-      if (!d) e.sig = [rows.length, entries.length, e.query[0] || '', m.side, m.align, m.width, m.maxHeight, m.hintSize, m.layout, m.rows, m.labels, m.marks, busy, ...entries.filter(x => x.kind === 'note').map(x => x.label), ...rows.map(x => x.label + (x.mark?.state ?? ''))].join('|')
+      if (!d) e.sig = [rows.length, entries.length, e.query[0] || '', m.side, m.align, m.width, m.maxHeight, m.hintSize, m.layout, m.rows, m.labels, m.marks, busy, rows.length - rows.body, ...entries.filter(x => x.kind === 'note').map(x => x.label), ...rows.map(x => x.label + (x.mark?.state ?? ''))].join('|')
       // An open submenu stays open while an item with its ID is there.
       const next = d < e.path.length ? rows.find(x => x.kind === 'submenu' && x.id === e.path[d] && !x.disabled) : null
       if (!next) { e.path.length = d; break }

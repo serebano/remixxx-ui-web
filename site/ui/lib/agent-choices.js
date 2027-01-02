@@ -127,8 +127,22 @@ export function choices(p, key) {
     }
     items.push({ kind: 'note', label: join(label, detail), renderNote: value == null ? undefined
       : h => meterView({ label, detail, value, detailOnly: true, labels: p.labels }, h) },
-      { kind: 'separator' }, { kind: 'group', select: 'one', items: rows })
-    if (s.context_note) items.push({ kind: 'separator' }, { kind: 'note', label: s.context_note })
+      { kind: 'separator' })
+    // With sizes to choose they come next, the current one ticked. With none the menu still opens and says why: the line of
+    // the consumer, or that the source sets the size itself; and the way to a larger one, when it comes with another model.
+    if (rows.length > 1) {
+      items.push({ kind: 'group', select: 'one', items: rows })
+      if (s.context_note) items.push({ kind: 'separator' }, { kind: 'note', label: s.context_note })
+    } else {
+      actions.clear()
+      items.push({ kind: 'note', label: s.context_note || text(p, 'contextFixed', s.name) })
+      const size = m?.context ?? s.context?.size
+      if ((s.models || []).some(x => x.id !== m?.id && x.context != null && (size == null || x.context > size))) {
+        items.push({ kind: 'separator' }, { kind: 'note', label: text(p, 'contextByModel') },
+          { id: 'context-model', label: text(p, 'chooseModel'), glyph: iconFor(p, s), detail: m?.name })
+        actions.set('context-model', (edit, open) => open('model'))
+      }
+    }
     return { label, width: 292, items, actions }
   }
   const labels = { model: text(p, 'model'), effort: text(p, 'effort'), permissions: text(p, 'withoutAsking'), add: text(p, 'addFilesOrPictures') }

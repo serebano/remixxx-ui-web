@@ -1,28 +1,28 @@
 {
   "name": "@remixxx/ui",
-  "version": "2.158.0",
-  "build": 240,
+  "version": "2.159.0",
+  "build": 241,
   "date": "2027-01-02",
-  "package": "https://ui.remi.xxx/remixxx-ui-2.158.0.tgz",
+  "package": "https://ui.remi.xxx/remixxx-ui-2.159.0.tgz",
   "changelog": "https://ui.remi.xxx/#changelog",
   "changes": [
     {
       "kind": "updated",
-      "page": "collections",
-      "component": "ListDetail",
-      "summary": "The list keeps room of its own: a chosen row is 12 from the line that divides it from the detail, its scroll bar included, and a row that reaches out of its column is no longer cut at the start. Before, the row touched the line. --ui-list-detail-gap sets another room at the line. Consumers: remove a gap of your own beside the line."
+      "page": "composer",
+      "component": "AgentField",
+      "summary": "The context is always the same button: the word, a bar, the percent and an arrow, as high as the model button, also without a reading (Context —), for local models and when there is no size to choose. The percent has a room of its own, so a reading that comes late moves nothing, and in a narrow field the word leaves first. Its menu always opens: the amounts in tokens with the bar, then the sizes with the current one ticked. With nothing to choose it shows context_note of the source, or says that the source sets the size itself (label contextFixed), and when another model has a larger context a row opens the models (labels contextByModel, chooseModel). Consumers: a fact that was a span with role img is now a button with a menu."
     },
     {
       "kind": "updated",
-      "page": "forms",
-      "component": "RadioGroup",
-      "summary": "A row of choices stays inside its column, with 12 of room beside the circle and at the end and 8 above and below, so a scrolling parent no longer cuts its fill and corners. The chosen row has the fill of the row under the pointer, and the focus ring is around the whole row. Consumers: the circle now stands 12 inside the column."
+      "page": "menus",
+      "component": "Menu",
+      "summary": "foot: items that stay in view at the end while the others scroll, as Open a folder… under a long list. They are the last items for the keys, a search never hides or counts them, and a row the keys reach is shown whole above them. An item takes title, the whole of a label that may be cut, as a path. Both also in a submenu."
     },
     {
-      "kind": "new",
-      "page": "guide",
-      "component": "Rules",
-      "summary": "A coloured state never touches the edge of its column, a line or a clip. ui-checks/state-room.mjs measures every chosen row and button of the explorer in Chrome, light and dark, wide and narrow, and ui-checks/pane-gap.mjs the room between a pane and its dividing line in both directions."
+      "kind": "updated",
+      "page": "collections",
+      "component": "Tree",
+      "summary": "The name keeps at least two fifths of its line: the words beside it give way too and are cut with an ellipsis. Before, the name shrank to nothing and the words beside it never did. The same for the time and counts of a tool row of Thread, the detail of a job in ResourceCards and the reading of CapacityCards."
     }
   ]
 }

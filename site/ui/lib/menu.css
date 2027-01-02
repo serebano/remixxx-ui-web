@@ -50,6 +50,21 @@
 .ui-menu[data-ground=solid] { --ui-menu-surface: var(--ui-menu-solid); --ui-solid-none: none }
 /* Its line is the fainter one of the other solid surfaces. With more contrast it stays as strong as that of every menu. */
 @media not (prefers-contrast: more) { .ui-menu[data-ground=solid] { --ui-menu-shadow: var(--ui-menu-solid-shadow) } }
+/* The foot stays in view at the end while the rows scroll under it, with the line of a separator above it. */
+.ui-menu-foot {
+  position: sticky;
+  inset-block-end: calc(-1 * var(--ui-menu-pad));
+  z-index: 1;
+  margin: 4px calc(-1 * var(--ui-menu-pad)) calc(-1 * var(--ui-menu-pad));
+  padding: 5px var(--ui-menu-pad) var(--ui-menu-pad);
+  background: linear-gradient(var(--ui-menu-on), var(--ui-menu-on)) calc(var(--ui-menu-pad) + var(--ui-menu-item-pad)) 0 / calc(100% - 2 * (var(--ui-menu-pad) + var(--ui-menu-item-pad))) 1px no-repeat, var(--ui-menu-surface);
+  -webkit-backdrop-filter: var(--ui-solid-none, blur(20px));
+  backdrop-filter: var(--ui-solid-none, blur(20px));
+}
+/* A row the keys reach is shown whole above the foot. */
+.ui-menu[data-foot] { scroll-padding-block-end: calc(var(--ui-menu-item) + var(--ui-menu-pad) + 9px) }
+.ui-menu[data-foot="2"] { scroll-padding-block-end: calc(2 * var(--ui-menu-item) + var(--ui-menu-pad) + 9px) }
+.ui-menu[data-foot="3"] { scroll-padding-block-end: calc(3 * var(--ui-menu-item) + var(--ui-menu-pad) + 9px) }
 .ui-menu[data-search] { scroll-padding-block-start: calc(var(--ui-menu-item) + 2 * var(--ui-menu-pad) + 9px) }
 .ui-menu-root[data-closing] > .ui-menu { opacity: 0; transform: scale(.98); pointer-events: none }
 

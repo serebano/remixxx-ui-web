@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { tinyDom } from './ui-checks/tiny-dom.mjs'
 import { sampleSources } from './ui/agent-field-example.js'
 import { agentComposer, attachmentChip, factsLine, factRow, meterRow, sourceButton, usagePanel, usageRing } from './ui/lib/agent-field.js'
@@ -59,7 +60,8 @@ test('one shared reading gives the source, individual facts and ordered groups, 
   assert.equal(fact(el, 'speed').textContent, '42 tokens/s')
   assert.equal(fact(el, 'memory').textContent, '18.2 GB')
   assert.equal(fact(el, 'usage'), null)
-  assert.equal(fact(el, 'context').getAttribute('role'), 'img')
+  assert.equal(fact(el, 'context').localName, 'button')
+  assert.equal(fact(el, 'context').getAttribute('aria-haspopup'), 'menu')
   assert.equal(fact(el, 'context').dataset.summary, 'Context · 11 % · 14,200 of 131,072 tokens')
   assert.deepEqual(p.sources, copy)
   el.dispose()
@@ -175,7 +177,7 @@ test('fractional widths drop whole facts in order, restore on resize and keep wa
   globalThis.getComputedStyle = () => ({ columnGap: '4px' })
   const [model, effort, context, perm, abilities, plan, ring] = el.children
   for (const x of el.children) x.rect = { width: 40.25 }
-  const percentage = context.children.find(child => +child.dataset.leave === 7)
+  const percentage = context.children.find(child => child.getAttribute('class') === 'ui-agent-percent')
   context.getBoundingClientRect = () => ({ width: percentage.hidden ? 16 : 40.25 })
   ring.getBoundingClientRect = () => ({ width: ring.firstChild.hidden ? 16 : 40.25 })
   const visible = () => el.children.filter(x => !x.hidden)
@@ -184,7 +186,7 @@ test('fractional widths drop whole facts in order, restore on resize and keep wa
     t.resize([el, 28, width])
     assert.deepEqual(visible(), [model, ...(expected > 3 ? [effort] : []), context, ...[perm, abilities, plan].slice(0, Math.max(0, expected - 4)), ring])
     assert.equal(!!context.firstChild.hidden, width <= 172)
-    assert.equal(!!percentage.hidden, width <= 128)
+    assert.equal(!!percentage.hidden, false, 'the percent stays: the word leaves first')
     assert.equal(!!ring.firstChild.hidden, false)
   }
   const normal = usageRing({ source: sources()[1] })
@@ -379,6 +381,7 @@ test('context meters use reported amounts, never a made-up capacity or a usage r
   const p = options(), s = p.sources[1]
   s.limits = []
   const only = { id: 'one', name: 'One', tokens: 100 }
+  s.context_note = null
   s.contexts = [only, only]
   for (const [used, size, expected, warning] of [
     [0, 100, '0 %'], [79.9, 100, '79 %'], [80, 100, '80 %', 'near limit'],
@@ -387,12 +390,21 @@ test('context meters use reported amounts, never a made-up capacity or a usage r
   ]) {
     s.context = { used, size }
     const field = factsLine(p), el = fact(field, 'context')
-    assert.equal(el.localName, 'span')
-    assert.equal(el.getAttribute('aria-haspopup'), null)
+    // One button in every case: the word, the bar, the percent and the arrow, in that order.
+    assert.equal(el.localName, 'button')
+    assert.equal(el.getAttribute('aria-haspopup'), 'menu')
     assert.ok(el.dataset.summary.includes(expected))
     assert.equal(el.getAttribute('data-level'), warning ?? null)
-    assert.equal(children(el).some(x => x.localName === 'i'), expected.endsWith('%'))
-    assert.equal(children(el).some(x => x.localName === 'svg'), false)
+    assert.deepEqual(el.children.map(x => x.getAttribute('class') || x.localName), ['span', 'ui-agent-bar', 'ui-agent-percent', 'svg'])
+    assert.equal(el.children[0].dataset.leave, '5')
+    assert.equal(el.children[1].hasAttribute('data-empty'), !expected.endsWith('%'))
+    assert.equal(el.children[1].firstChild.style.width, expected.endsWith('%') ? Math.min(100, Math.floor(used / size * 100)) + '%' : '0%')
+    assert.equal(el.children[2].textContent, expected.endsWith('%') ? expected : '—')
+    // The pop-up opens with nothing to choose too: the amounts, then why there is no choice.
+    const menu = choices(p, 'context')
+    assert.equal(menu.items[0].kind, 'note')
+    assert.equal(menu.items.at(-1).label, 'Codex sets the context size itself. It cannot be changed here.')
+    assert.equal(menu.actions.size, 0)
     assert.equal(usage(s).value, null)
     field.dispose()
   }
@@ -448,4 +460,38 @@ test('Auto shows four preset descriptions and searches the whole catalog', () =>
     assert.deepEqual(picked, { source: 'auto', preset: '4' })
   }
   assert.ok(!search('').some(x => x.label === 'Set 4'))
+})
+
+test('a context that cannot be chosen says why, and leads to the models when another one has more', () => {
+  mount()
+  const p = options(), s = p.sources[1]
+  s.contexts = s.context_note = null
+  s.models = [{ id: 'small', name: 'Small', context: 100000 }, { id: 'large', name: 'Large', context: 400000 }]
+  s.model = 'small'
+  s.context = { used: 5000, size: 100000 }
+  let menu = choices(p, 'context')
+  assert.deepEqual(menu.items.map(x => x.kind ?? x.id), ['note', 'separator', 'note', 'separator', 'note', 'context-model'])
+  assert.equal(menu.items[2].label, s.name + ' sets the context size itself. It cannot be changed here.')
+  assert.equal(menu.items[4].label, 'Choose another model for a larger context')
+  assert.equal(menu.items[5].label, 'Choose a model')
+  const opened = []
+  menu.actions.get('context-model')(() => opened.push('editor'), key => opened.push(key))
+  assert.deepEqual(opened, ['model'], 'the row opens the models of the field')
+  // The largest model has no larger one to go to; the line of the consumer replaces the default.
+  s.model = 'large'
+  s.context = { used: 5000, size: 400000 }
+  s.context_note = 'Set in the program'
+  menu = choices(p, 'context')
+  assert.deepEqual(menu.items.map(x => x.kind ?? x.id), ['note', 'separator', 'note'])
+  assert.equal(menu.items[2].label, 'Set in the program')
+  assert.equal(choices({ ...p, labels: { contextFixed: '{0} fija el tamaño.' } }, 'context').items.length, 3)
+  delete s.context_note
+  assert.equal(choices({ ...p, labels: { contextFixed: '{0} fija el tamaño.' } }, 'context').items[2].label, s.name + ' fija el tamaño.')
+  // Without a reading the button is the same, and the room of the percent is kept.
+  s.context = null
+  const field = factsLine(p), el = fact(field, 'context')
+  assert.deepEqual(el.children.map(x => x.getAttribute('class') || x.localName), ['span', 'ui-agent-bar', 'ui-agent-percent', 'svg'])
+  assert.equal(el.textContent, 'Context—')
+  assert.match(readFileSync(new URL('./ui/lib/agent-field.css', import.meta.url), 'utf8'), /\.ui-agent-percent \{ flex: none; min-inline-size: 5ch; text-align: end; font-variant-numeric: tabular-nums \}/)
+  field.dispose()
 })

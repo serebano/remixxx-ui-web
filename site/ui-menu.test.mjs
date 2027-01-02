@@ -1400,6 +1400,37 @@ test('many items: a menu with a search field draws the first two hundred and say
   assert.deepEqual([$$('.ui-menu-item').length, $('.ui-menu-about').textContent], [3, '49997 hidden'])
 })
 
+test('an item takes a title, and a foot stays after the rows: last for the keys, never hidden by a search', { skip }, async () => {
+  const items = Array.from({ length: 40 }, (_, i) => ({ id: 'f' + i, label: 'Folder ' + i, title: '/work/sites/folder-' + i }))
+  const log = []
+  const { open } = setup({ items, search: { placeholder: 'Find', empty: 'None', count: n => n + ' found' }, foot: [{ id: 'open', label: 'Open a folder…', glyph: 'folder' }], onSelect: id => log.push(id) })
+  await open()
+  assert.equal($$('.ui-menu-item')[3].title, '/work/sites/folder-3')
+  const foot = $('.ui-menu-foot')
+  assert.equal(foot.parentNode, $('.ui-menu'))
+  assert.equal(foot, $('.ui-menu').lastElementChild, 'the foot is the last part of the surface')
+  assert.equal($('.ui-menu').dataset.foot, '1')
+  assert.deepEqual([...foot.children].map(row => [row.className, row.getAttribute('role'), row.textContent]), [['ui-menu-item', 'menuitem', 'Open a folder…']])
+  // Up from the first row lands on it: it is the last row for the keys.
+  key($('.ui-menu input'), 'ArrowUp')
+  assert.equal($('.ui-menu-item[data-active]').textContent, 'Open a folder…')
+  // A search that finds nothing says so above the foot, and the foot is still there.
+  const field = $('.ui-menu input')
+  const type = async text => { field.value = text; field.dispatchEvent(new w.Event('input', { bubbles: true })); await tick() }
+  await type('nothing like this')
+  assert.deepEqual($$('.ui-menu-item').map(row => row.textContent), ['Open a folder…'])
+  assert.equal($('.ui-menu-note').textContent, 'None')
+  assert.equal($('.ui-menu-say[role=status]').textContent, 'None')
+  await type('Folder 39')
+  assert.deepEqual($$('.ui-menu-item').map(row => row.textContent), ['Folder 39', 'Open a folder…'])
+  assert.equal($('.ui-menu-say[role=status]').textContent, '1 found', 'the foot is not counted as a result')
+  $('.ui-menu-foot .ui-menu-item').click()
+  assert.deepEqual(log, ['open'])
+  const sheet = readFileSync(new URL('./ui/lib/menu.css', import.meta.url), 'utf8')
+  assert.match(sheet, /\.ui-menu-foot \{\n  position: sticky;\n  inset-block-end: calc\(-1 \* var\(--ui-menu-pad\)\);/)
+  assert.match(sheet, /\.ui-menu\[data-foot\] \{ scroll-padding-block-end: calc\(var\(--ui-menu-item\) \+ var\(--ui-menu-pad\) \+ 9px\) \}/)
+})
+
 test('a long text at the end of a row shortens before the name does', () => {
   const sheet = readFileSync(new URL('./ui/lib/menu.css', import.meta.url), 'utf8')
   assert.match(sheet, /\.ui-menu-keys, \.ui-menu-detail \{ flex: 0 1000 auto; overflow: hidden; text-overflow: ellipsis \}\n\.ui-menu-detail \{ min-inline-size: 0 \}/)

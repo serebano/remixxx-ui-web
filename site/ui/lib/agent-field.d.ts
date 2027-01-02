@@ -146,6 +146,11 @@ export interface AgentFieldLabels {
   usage?: string
   /** Default */
   contextDefault?: string
+  /** The line of a context that cannot be chosen, when the source has no `context_note`. {0} is the name of the source. */
+  contextFixed?: string
+  /** Above the row that opens the models, when another model of the source has a larger context. */
+  contextByModel?: string
+  chooseModel?: string
   /** Maximum */
   maximum?: string
   /** Tokens used not reported */
@@ -298,7 +303,12 @@ export interface Source {
   contexts?: readonly { id: string, name: string, tokens: number | null, note?: string | null }[] | null
   default_context?: string | null
   context_choice?: string | null
+  /**
+   * One line for the menu of the context. With sizes to choose it stands under them, as 'From the next conversation'.
+   * With none it says why, in place of the default line that the source sets the size itself.
+   */
   context_note?: string | null
+  /** The reading of the conversation. Without it the button shows a dash in the same room, and still opens its menu. */
   context?: { used?: number | null, size?: number | null } | null
   limits?: readonly UsageLimit[] | null
   plan?: string | null

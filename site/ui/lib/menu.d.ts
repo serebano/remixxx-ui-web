@@ -32,6 +32,8 @@ export interface MenuAction extends Omit<Action, 'tone'> {
   mark?: MenuMark
   /** A second line under the label. */
   hint?: string
+  /** The whole of a label that may be cut, as the path of a folder: shown by the system when the pointer rests on the item. */
+  title?: string
   /** Words after the label on its line, muted: the choice an item stands for now, as 'Cloud  Default environment'. */
   note?: string
   /** Display text only, for example '⌘T'. The host owns the key binding. */
@@ -91,6 +93,8 @@ export interface MenuSubmenu {
   ground?: 'solid'
   /** A search field above the items, as in the menu itself. It is level with the item. Left at the start of its text and Escape close only the submenu. */
   search?: MenuSearch
+  /** Items that stay in view at the end of the submenu while the others scroll. */
+  foot?: readonly (MenuAction | MenuSubmenu)[]
   /** Width in CSS pixels. @default as wide as the longest item, at most 360 */
   width?: number
   /** The most height in CSS pixels. A longer submenu scrolls. @default the room in the area */
@@ -244,6 +248,11 @@ export interface MenuOptions extends RootOptions {
   rows?: 'large'
   /** A search field above the items, for a long menu. Typing goes there, and the arrow keys still move through the items. */
   search?: MenuSearch
+  /**
+   * Items that stay in view at the end while the others scroll, as 'Open a folder…' under a long list. They are the last
+   * items for the arrow keys, a search never hides them, and the line that says nothing was found stays above them.
+   */
+  foot?: readonly (MenuAction | MenuSubmenu)[]
   /** While the items load: a row with a spinner and this text after the items. The menu has aria-busy and the text is announced. */
   busy?: string
   /** The area the menu and its submenus stay in, for example the part of the window not covered by a native view. @default the viewport */
