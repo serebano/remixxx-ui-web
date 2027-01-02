@@ -27,7 +27,7 @@ async function build(base, width, sheet) {
     'item list, files': () => itemList({ label: 'Files', kind: 'files', size: 'small', whole: true, onOpen() {}, items: ['One', 'Two', 'Three'].map((title, i) => ({ id: 'f' + i, title: 'File ' + title, current: i === 1 })) }),
     'column list': () => columnList({ label: 'Macs', columns: [], rows: ['One', 'Two', 'Three'].map((title, i) => ({ id: 'c' + i, title: 'Mac ' + title, current: i === 1, onPress() {} })) }),
     'tree': () => tree({ label: 'Files', items: [{ id: 'a', label: 'src', children: [{ id: 'b', label: 'main.ts', meta: '2 KB' }] }, { id: 'c', label: 'notes.md' }], expanded: ['a'], selected: 'b', onSelect() {}, onToggle() {} }),
-    'navigation': () => ui.navList(ui.navRow('Overview', 'file', false, () => {}), ui.navRow('Sites', 'folder', true, () => {}), ui.navRow('Models', 'settings', false, () => {}), { place: 'page' }),
+    'navigation': () => ui.navList({ place: 'page' }, ui.navRow('Overview', 'file', false, () => {}), ui.navRow('Sites', 'folder', true, () => {}), ui.navRow('Models', 'settings', false, () => {})),
     'text button': () => { const p = el('p', 'margin:0'); p.append(ui.button('Show the log', { tone: 'text', onPress() {} }), ' after a step'); return p },
     'choices': () => radioGroup({ label: 'Store', labelHidden: true, items: [{ value: 'a', label: 'SQLite' }, { value: 'b', label: 'Postgres' }], value: 'a', onChange() {} }),
   }
