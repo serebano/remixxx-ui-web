@@ -64,16 +64,22 @@
    the page behind a scrolling pane longer. */
 .ri-control:has(> .ri-spoken) { position: relative }
 .ri-control > .ri-spoken { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-.ri-choices { display: grid; gap: 2px; margin-inline: -6px }
+/* A row stays inside its column, with room of its own around the circle and the words: a fill that is cut by the edge of a
+   scrolling parent has no corners and no room. */
+.ri-choices { display: grid; gap: 2px }
 .ri-choice:has(> .ri-radio:disabled) { cursor: default; color: var(--ui-tertiary) }
 .ri-choice:has(> .ri-radio:disabled):hover { background: none }
 /* A row with a button at its end: the button keeps the end, on the next line where the row is narrow. */
 .ri-choice-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px }
 .ri-control .ri-choice-line > .ri-choice { flex: 1 1 200px; min-inline-size: 0 }
-.ri-choice-line > :not(.ri-choice) { margin-inline: auto 6px }
-.ri-choice-content { padding: 2px 6px 8px 30px }
-.ri-control .ri-choice { display: flex; align-items: flex-start; gap: 9px; padding: 6px; border-radius: 8px; cursor: pointer; color: var(--rx-text) }
+.ri-choice-line > :not(.ri-choice) { margin-inline: auto 12px }
+.ri-choice-content { padding: 2px 12px 8px 36px }
+.ri-control .ri-choice { display: flex; align-items: flex-start; gap: 9px; padding: 8px 12px; border-radius: 8px; cursor: pointer; color: var(--rx-text) }
 .ri-choice:hover { background: var(--ri-hover) }
+/* Chosen and focused rows look as the row under the pointer does: the fill, and a ring around the whole row. */
+.ri-choices:not([data-grouped]) .ri-choice:has(> .ri-radio:checked) { background: var(--ri-hover) }
+.ri-choices:not([data-grouped]) .ri-choice:has(> .ri-radio:focus-visible) { outline: 2px solid var(--ui-ring, var(--rx-link)); outline-offset: -2px }
+.ri-control .ri-choices:not([data-grouped]) .ri-radio:focus-visible { outline: none }
 /* Grouped: one box of 16 with rows of 42.6 and a line from the label to 16 before the end. The radio is the whole row, so a press
    anywhere and the focus ring reach the edge. The chosen row has a check instead of a circle, 16 in, and the label at 45. */
 .ri-choices[data-grouped] { gap: 0; margin-inline: 0; overflow: hidden; border: 1px solid var(--rx-border); border-radius: 16px; background: var(--ui-group-fill, var(--rx-bg)) }
