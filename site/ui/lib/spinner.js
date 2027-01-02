@@ -13,9 +13,13 @@ const AREA = 32
 
 function view(p, h, self) {
   // The sign of a page or an area stands alone in its middle, 32 px unless a size is given. Beside words it is 16.
-  return h('span', { ref: rootRef(p, self), id: p.id, className: cls('ui-spinner', p), role: 'status', 'data-area': p.area ? '' : undefined },
+  // Decorative: beside words that already say what goes on, it is not announced and has no name. Otherwise it is a status,
+  // or what `role` says: 'img' is named and not announced when it appears, 'none' leaves the words to the region around it.
+  const role = p.decorative ? undefined : p.role === 'none' ? undefined : p.role || 'status'
+  return h('span', { ref: rootRef(p, self), id: p.id, className: cls('ui-spinner', p), role, 'aria-hidden': p.decorative ? 'true' : undefined,
+    'aria-label': role === 'img' ? p.label : undefined, 'data-area': p.area ? '' : undefined },
     spin(h, p.size || (p.area ? AREA : 16)),
-    h('span', { className: p.showLabel ? 'ui-spinner-label' : 'ui-spinner-label ui-spoken' }, p.label))
+    p.decorative || p.label == null || role === 'img' && !p.showLabel ? null : h('span', { className: p.showLabel ? 'ui-spinner-label' : 'ui-spinner-label ui-spoken', 'aria-hidden': role === 'img' ? 'true' : undefined }, p.label))
 }
 
 // A spinner that stays when the work ends gathers its rays into the one x.

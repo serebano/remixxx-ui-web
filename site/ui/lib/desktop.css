@@ -23,6 +23,8 @@
 .rx2 .rd-color-mark[data-size=small] { inline-size: 8px; block-size: 8px; vertical-align: 0 }
 .rx2 .rd-tile { padding: 14px; border-radius: var(--rx-radius); background: var(--rx-side); font-variant-numeric: tabular-nums }
 .rx2 .rd-value { font: 500 20px/24px var(--ui-font); font-variant-numeric: tabular-nums }
+/* A value in words: quiet type on the line of a figure, 24 high as one, so the tiles of a row stay level. */
+.rx2 .rd-tile[data-quiet] > .rd-value { overflow: hidden; color: var(--rx-muted); font: 430 13px/24px var(--ui-font); text-overflow: ellipsis; white-space: nowrap }
 .rx2 .rd-trend { width: 120px; max-width: 100%; height: 32px; color: var(--rx-link) }
 .rx2 .rd-trend polyline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
 .rx2 .rd-trend .rd-incomplete { stroke-dasharray: 3 4; vector-effect: non-scaling-stroke }

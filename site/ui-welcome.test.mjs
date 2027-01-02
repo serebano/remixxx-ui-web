@@ -264,7 +264,12 @@ test('the mark can be an element of the host, and a busy main action can leave i
     const ring = el => el.querySelectorAll('.ui-welcome-primary .ui-spinner, .ui-welcome-primary [class*=spin]').length
     const withRing = busy(), without = busy({ showMark: false })
     document.querySelector('main').append(withRing, without)
-    assert.equal(withRing.querySelector('button').childElementCount - without.querySelector('button').childElementCount, 1, 'only the ring is left out')
+    assert.equal(ring(withRing) - ring(without), 1, 'only the ring is left out')
+    // The words keep their place when the work starts: the ring takes no room beside them, and the arrow keeps its room unseen.
+    const [words, sign] = withRing.querySelector('button').children
+    assert.deepEqual([words.className, words.firstChild.getAttribute('class').includes('ui-spin'), sign.className, sign.hasAttribute('data-kept'), sign.getAttribute('aria-hidden')], ['ui-welcome-primary-words', true, 'ui-welcome-primary-sign', true, 'true'])
+    assert.match(read('welcome.css'), /\.ui-welcome-primary-words > \.ui-spin \{ position: absolute;/)
+    assert.match(read('welcome.css'), /\.ui-welcome-primary-sign\[data-kept\] \{ visibility: hidden \}/)
     assert.equal(without.querySelector('button').textContent, 'Checking')
     assert.equal(without.querySelector('button').getAttribute('aria-busy'), withRing.querySelector('button').getAttribute('aria-busy'), 'busy is still said')
     void ring

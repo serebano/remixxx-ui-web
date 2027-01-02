@@ -1,8 +1,18 @@
 import type { Control, RootOptions } from './shell-types.js'
 
 export interface SpinnerOptions extends RootOptions {
-  /** What is going on: 'Checking'. Always the accessible name, read as a status when the spinner appears. */
-  label: string
+  /** What is going on: 'Checking'. The accessible name, read as a status when the spinner appears. Not needed with `decorative`. */
+  label?: string
+  /**
+   * Beside words that already say what goes on: hidden from assistive technology, with no role and no name, so nothing is
+   * announced twice. @default false
+   */
+  decorative?: boolean
+  /**
+   * 'status' is announced when it appears. 'img' is named by the label and not announced. 'none' gives no role: the label
+   * is plain words for a live region around it. @default 'status'
+   */
+  role?: 'status' | 'img' | 'none'
   /** Shows the label beside the mark. @default false */
   showLabel?: boolean
   /** Edge of the mark in CSS pixels. @default 16, and 32 with `area` */

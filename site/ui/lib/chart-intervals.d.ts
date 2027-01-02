@@ -16,8 +16,8 @@ export interface Intervals {
   stacked?: boolean
   overlayLine?: Line
   /** Half-open slot boundaries, including fractional hours. */
-  /** `showLabel: false` keeps the label out of the band: the legend and the reading still name it. */
-  bands?: readonly { from: number, to: number, label: string, showLabel?: boolean }[]
+  /** `showLabel: false` keeps the label out of the band: the legend and the reading still name it. `radius` rounds its corners, 4 unless given. */
+  bands?: readonly { from: number, to: number, label: string, showLabel?: boolean, radius?: number }[]
   target?: { value: number, label: string }
 }
 export function intervals(options: Intervals, series: readonly Line[], count: number): {

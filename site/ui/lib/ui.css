@@ -196,7 +196,6 @@
 }
 .rx2 .r-switch:checked { background: var(--ui-send) }
 .rx2 .r-switch:checked::after { transform: translateX(12px) }
-.rx2 .r-switch:disabled { opacity: .6 }
 /* One that is on and cannot be changed loses the colour of action: on, but plainly not to be pressed. */
 .rx2 .r-switch:disabled:checked { background: color-mix(in srgb, var(--rx-text) 42%, transparent) }
 .rx2 .r-check { width: 16px; height: 16px; margin: 0 }
@@ -1036,8 +1035,11 @@ html[data-rx-shell="true"][data-rx-docked]::after {
   & .r-search { padding-inline: 9px; border-color: var(--ui-strong-stroke) }
   & .r-search > input { height: 18px; line-height: 18px }
   & .r-field { padding-inline: 9px }
-  & .r-select > select { padding-inline: 9px 28px; border-color: var(--ui-strong-stroke); background-color: transparent }
-  & .r-select > select:hover, & .r-select > select[aria-expanded=true] { border-color: var(--ui-strong-stroke); background-color: var(--ui-faint) }
+  /* The button of a filter with several choices keeps the room of its arrow, as a select does. */
+  & .r-select > select:not(.z), & .r-select > button.r-field { padding-inline: 9px 28px; border-color: var(--ui-strong-stroke); background-color: transparent }
+  & .r-select > select:not(.z):dir(rtl), & .r-select > button.r-field:dir(rtl) { padding-inline: 28px 9px }
+  & .r-select > select:not(.z):hover, & .r-select > button.r-field:hover,
+  & .r-select > :is(select, button.r-field)[aria-expanded=true] { border-color: var(--ui-strong-stroke); background-color: var(--ui-faint) }
   & .r-button.r-only:not([popover] *, dialog *, .rk-joined *, .r-search *) { inline-size: var(--ui-bar-h); min-inline-size: 0; padding: 0 }
   & .r-button:not([popover] *, dialog *, .rk-joined *, .r-search *) > svg:not([width="14"]) { inline-size: 16px; block-size: 16px }
   & .ui-date > .ui-date-button > svg:last-child { margin-inline: 0 } /* in a bar the arrow has no room beside it */

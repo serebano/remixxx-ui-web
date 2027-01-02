@@ -133,7 +133,10 @@ function actionsView(p, h, self) {
     a ? h('button', {
       key: 'p', type: 'button', className: 'ui-welcome-primary', tabIndex: 0, 'aria-disabled': locked ? 'true' : undefined, 'aria-busy': a.busy ? 'true' : undefined, ...(typed ? actionData(typed.action, typed.args) : null),
       onClick: event => { if (!locked && !(event?.detail > 1)) typed ? a.onPress?.(typed) : a.onPress?.() },
-    }, a.busy && p.showMark !== false ? spin(h, 14) : null, h('span', { key: 't' }, a.label), a.busy || a.glyph === false ? null : glyph(h, a.glyph || 'arrowRight', 16)) : null,
+    },
+      // The words keep their place when the work starts: the mark stands beside them without taking room, and the arrow keeps its room unseen.
+      h('span', { key: 't', className: 'ui-welcome-primary-words' }, a.busy && p.showMark !== false ? spin(h, 14) : null, a.label),
+      a.glyph === false ? null : h('span', { key: 'g', className: 'ui-welcome-primary-sign', 'aria-hidden': 'true', 'data-kept': a.busy ? '' : undefined }, glyph(h, a.glyph || 'arrowRight', 16))) : null,
     // Announced when it appears and when it changes.
     h('p', { key: 'e', className: 'ui-welcome-error', role: 'alert', hidden: !p.error }, p.error || null),
     second ? h('button', { key: 's', type: 'button', className: 'ui-welcome-secondary', tabIndex: 0, disabled: second.disabled === true,

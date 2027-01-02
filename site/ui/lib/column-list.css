@@ -116,6 +116,9 @@
 .ui-col-wait::before, .ui-col-wait::after { content: ""; block-size: 12px; border-radius: 6px; background: light-dark(color-mix(in srgb, var(--ui-ink) 6%, transparent), #272727) }
 .ui-col-wait::before { inline-size: min(391px, 60%) }
 .ui-col-wait::after { inline-size: min(160px, 30%) }
+/* In the plain look a row is one line, so a row on its way is one line too: nothing under the list moves when the rows arrive. */
+.ui-columns[data-look=plain] .ui-col-wait { block-size: 1lh; align-content: center }
+.ui-columns[data-look=plain] .ui-col-wait::after { display: none }
 
 /* What is chosen, over the heads, so nothing moves when it comes. The box that chooses all stays free. */
 /* In the cell of the table: without a column of its own the grid would open a second one and narrow the table. */

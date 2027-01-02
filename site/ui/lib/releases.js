@@ -1,5 +1,60 @@
 export const releases = [
   {
+    "version": "2.154.0",
+    "build": 236,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "controls",
+        "component": "FilterChoices",
+        "summary": "In a bar its button keeps the room of the arrow, so the arrow no longer lies over the words."
+      },
+      {
+        "kind": "updated",
+        "page": "feedback",
+        "component": "Spinner",
+        "summary": "decorative hides it from assistive technology beside words that already say what goes on, and role chooses status, img or none. Spinner and Loading of the React entry take decorative and role too."
+      },
+      {
+        "kind": "updated",
+        "page": "forms",
+        "component": "Switch",
+        "summary": "A disabled switch is as dim as every disabled control, .4 in place of .6."
+      },
+      {
+        "kind": "updated",
+        "page": "monitoring",
+        "component": "GroupedColumns,AreaChart",
+        "summary": "legendInset false centres the legend over the plot, between the axes, and a band takes radius for its corners."
+      },
+      {
+        "kind": "updated",
+        "page": "monitoring",
+        "component": "StatTile",
+        "summary": "quiet draws a value in words, as Not counted yet, in quiet type on the line of a figure, so the tiles of a row stay level."
+      },
+      {
+        "kind": "updated",
+        "page": "wizard",
+        "component": "WelcomeActions",
+        "summary": "The words of the main action keep their place when it starts to work: the ring takes no room and the arrow keeps its room unseen."
+      },
+      {
+        "kind": "updated",
+        "page": "collections",
+        "component": "ColumnList",
+        "summary": "In the plain look a row on its way is as high as a row, so nothing under the list moves when the rows arrive."
+      },
+      {
+        "kind": "new",
+        "page": "guide",
+        "component": "Rules",
+        "summary": "Nothing drawn moves for a loading sign or a late answer. ui-checks/no-shift.mjs puts parts through such a change in Chrome and fails on any layout shift."
+      }
+    ]
+  },
+  {
     "version": "2.153.0",
     "build": 235,
     "date": "2027-01-02",
