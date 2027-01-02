@@ -93,3 +93,10 @@ test('a part that scrolls gives its rows room: the body of a wizard step', () =>
   const check = readFileSync(new URL('./ui-checks/row-room.mjs', import.meta.url), 'utf8')
   for (const word of ['item list', 'column list', 'tree', 'navigation', 'text button', 'choices', "'page'", "'wizard'", "'dialog'", 'list beside a detail', 'detail beside a list', '[320, 640]', "['light', 'dark']"]) assert.ok(check.includes(word), word)
 })
+
+test('a count that comes late moves no tab: its room is kept, and one that is still to come has no fill', () => {
+  const sheet = css('desktop.css')
+  assert.match(sheet, /\.rx2 \.rd-page-tabs \.rd-tab-count \{ box-sizing: content-box; min-inline-size: var\(--rd-count-room, 0px\); text-align: center \}/)
+  assert.match(sheet, /\.rx2 \.rd-tab-count\[data-pending\] \{ background: none \}/)
+  assert.match(sheet, /\.rx2 \.rd-total-number \{ display: inline-block; min-inline-size: 1ch; font-variant-numeric: tabular-nums \}/)
+})

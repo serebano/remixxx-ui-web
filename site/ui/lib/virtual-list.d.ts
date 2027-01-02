@@ -129,7 +129,9 @@ export interface VirtualListHandle {
    * The rows have another order, after a sort or a row that changed its place: `indexOf` gives the index a row key has now,
    * or -1 when the row is gone. The first row in view stays where it is, with the part of it that was scrolled past, in place
    * of a jump to the top; the active row is reported at its new index; a control inside a row that has the focus keeps it.
-   * All shown rows are rendered again. Heights of `measured` rows are measured again as they are shown.
+   * All shown rows are rendered again. Heights of `measured` rows go with their rows by key, so a row of two lines is as high
+   * at its new index and the first row in view is right at once; a row that is new is measured as it is shown.
+   * Call it after the update that gives the new `count`, for a whole new list as well.
    */
   moved(indexOf: (key: string) => number): void
   /** @default 'nearest' */

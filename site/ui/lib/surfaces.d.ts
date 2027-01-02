@@ -75,8 +75,12 @@ export interface PaginationOptions {
   /**
    * How many pages there are, 1 or more: an empty list has one page, and 0 is a RangeError. With fewer than before, the last one
    * is shown and is the page from then on, without a call of `onChange`. A `page` the host still gives in React counts again with the next total.
+   * null or left out: the number of pages is not known (yet). The part then shows the two arrows and the page in words, and
+   * `hasNext` says whether the next arrow can be pressed. The numbers appear when the total is given.
    */
-  total: number
+  total?: number | null
+  /** Without a `total`: whether a page follows this one. @default false */
+  hasNext?: boolean
   /**
    * Page numbers start at one, and a page above `total` that was not given before is a RangeError. A press shows its page at once, and that
    * stays until another page or another total is given. Without it the part keeps the page itself, from the first on.

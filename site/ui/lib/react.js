@@ -165,7 +165,7 @@ function walk(event) {
 }
 // The buttons of PageTabs and Segments, with the markup of segmented(). Each keeps its element by its value.
 // The focus stays in the bar when its button leaves. With `follow` it goes along with the choice.
-function Bar({ label, items, value, onPress, panel, follow, root, tone, track, pills }) {
+function Bar({ label, items, value, onPress, panel, follow, root, tone, track, pills, room }) {
     const own = useRef(null), bar = root ?? own;
     const active = items.findIndex(item => item.value === value);
     const stop = active < 0 || items[active].disabled ? items.findIndex(item => !item.disabled) : active;
@@ -182,10 +182,10 @@ function Bar({ label, items, value, onPress, panel, follow, root, tone, track, p
     const names = items.map(item => item.label).join("\n");
     useLayoutEffect(() => keepSegment(bar.current), []);
     useLayoutEffect(() => showSegment(bar.current), [value, names]);
-    return _jsx("div", { ref: bar, className: pills ? "r-segments ui-filter-pills" : "r-segments", role: panel ? "tablist" : "group", "aria-label": label, "aria-description": disabledReasons(items), "data-component": pills ? "FilterPills" : "Segmented", "data-tone": tone, "data-track": track && !tone && !pills ? "" : undefined, onKeyDown: walk, children: items.map((item, i) => _jsxs("button", { type: "button", className: item.only ? "r-button r-only" : "r-button", disabled: item.disabled, "aria-description": item.disabled ? item.reason : undefined, "aria-label": item.only || item.count != null ? counted(item) : undefined, title: (item.disabled && item.reason) || (item.only ? item.label : undefined), "data-component": "Button", "data-tone": "ghost", "data-size": "normal", tabIndex: i === stop ? 0 : -1, onClick: () => onPress(item.value), ...(panel ? { role: "tab", id: ui.tabPanel(panel, item.value)["aria-labelledby"], "aria-controls": panel, "aria-selected": i === active } : { "aria-pressed": i === active }), children: [item.glyph && _jsx(Glyph, { name: item.glyph, size: 16 }), item.only ? null : item.label, item.count != null && _jsx("span", { className: "rd-tab-count", children: item.count })] }, item.value)) });
+    return _jsx("div", { ref: bar, className: pills ? "r-segments ui-filter-pills" : "r-segments", role: panel ? "tablist" : "group", "aria-label": label, "aria-description": disabledReasons(items), "data-component": pills ? "FilterPills" : "Segmented", "data-tone": tone, "data-track": track && !tone && !pills ? "" : undefined, onKeyDown: walk, children: items.map((item, i) => _jsxs("button", { type: "button", className: item.only ? "r-button r-only" : "r-button", disabled: item.disabled, "aria-description": item.disabled ? item.reason : undefined, "aria-label": item.only || item.count != null ? counted(item) : undefined, title: (item.disabled && item.reason) || (item.only ? item.label : undefined), "data-component": "Button", "data-tone": "ghost", "data-size": "normal", tabIndex: i === stop ? 0 : -1, onClick: () => onPress(item.value), ...(panel ? { role: "tab", id: ui.tabPanel(panel, item.value)["aria-labelledby"], "aria-controls": panel, "aria-selected": i === active } : { "aria-pressed": i === active }), children: [item.glyph && _jsx(Glyph, { name: item.glyph, size: 16 }), item.only ? null : item.label, item.count != null ? _jsx("span", { className: "rd-tab-count", children: item.count }) : room && item.count === null ? _jsx("span", { className: "rd-tab-count", "data-pending": "", "aria-hidden": "true" }) : null] }, item.value)) });
 }
 /** `panel`: the ID of the element the tabs change. Spread `tabPanel(id, value)` of `@remixxx/ui` on it. */
-export function PageTabs({ label, value, options, onChange, panel, look, tone }) {
+export function PageTabs({ label, value, options, onChange, panel, look, tone, countDigits }) {
     const items = useMemo(() => choices(options), [options]);
     const [shown, show] = useChoice(value, items);
     const root = useRef(null), bar = useRef(null);
@@ -215,7 +215,7 @@ export function PageTabs({ label, value, options, onChange, panel, look, tone })
         observer.observe(tabs);
         return () => observer.disconnect();
     }, []);
-    return _jsx("span", { className: "rd-control-host", children: _jsxs("div", { ref: root, className: "rd-page-tabs", "data-component": "PageTabs", "data-look": look, children: [_jsx(Bar, { root: bar, label: label, items: items, value: shown, onPress: choose, panel: panel, tone: tone, follow: true }), _jsx(Picker, { label: label, items: items, value: shown, onChange: input => choose(input.value) })] }) });
+    return _jsx("span", { className: "rd-control-host", children: _jsxs("div", { ref: root, className: "rd-page-tabs", "data-component": "PageTabs", "data-look": look, style: countDigits ? { "--rd-count-room": countDigits + "ch" } : undefined, children: [_jsx(Bar, { root: bar, label: label, items: items, value: shown, onPress: choose, panel: panel, tone: tone, room: !!countDigits, follow: true }), _jsx(Picker, { label: label, items: items, value: shown, onChange: input => choose(input.value) })] }) });
 }
 /** `tone: 'accent'`: the chosen segment has the fill of the main button. `track`: a filled track around 2 to 5 choices of the same view;
  *  its radius is the radius of a choice plus the inset, computed in ui.css. */
@@ -373,9 +373,10 @@ export function DataTable(p) {
     const choices = useMemo(() => columns.filter(c => c.sortable && sortable).flatMap(c => [
         { id: c.id + ":desc", label: (typeof c.header === "string" ? c.header : c.id) + " ↓" }, { id: c.id + ":asc", label: (typeof c.header === "string" ? c.header : c.id) + " ↑" }
     ]), [columns, sortable]);
-    const page = Math.min(p.totalPages, Math.max(1, Math.floor(p.page)));
+    const page = Math.min(p.totalPages ?? Infinity, Math.max(1, Math.floor(p.page)));
     return _jsxs("section", { ref: keys.section, className: "r-panel rd-stack rd-data", "aria-busy": p.pending, "data-size": p.size, children: [_jsxs("div", { className: "rd-line", children: [selected?.size ? _jsxs("div", { className: "rd-line", children: [selected.size, " selected ", p.bulk] }) :
-                        _jsxs("span", { children: [p.total.toLocaleString("en-US"), " ", p.total === 1 ? noun.replace(/([a-z])s\b/, "$1") : noun] }), _jsx("div", { className: "rd-actions", children: p.toolbar })] }), _jsxs("div", { className: "rd-mobile", children: [selectable && rows.length > 0 && all(), choices.length > 0 && _jsx(FilterSelect, { label: "Sort by", value: sort ? sort.id + ":" + sort.dir : "", all: sort ? undefined : "Sort by", options: choices, onChange: key => {
+                        // The number has a room of its own, so the one that comes late stands where the dash stood and moves nothing.
+                        _jsxs("span", { className: "rd-total", "data-total": p.total == null ? "unknown" : undefined, children: [_jsx("span", { className: "rd-total-number", children: p.total == null ? "—" : p.total.toLocaleString("en-US") }), " ", p.total === 1 ? noun.replace(/([a-z])s\b/, "$1") : noun] }), _jsx("div", { className: "rd-actions", children: p.toolbar })] }), _jsxs("div", { className: "rd-mobile", children: [selectable && rows.length > 0 && all(), choices.length > 0 && _jsx(FilterSelect, { label: "Sort by", value: sort ? sort.id + ":" + sort.dir : "", all: sort ? undefined : "Sort by", options: choices, onChange: key => {
                             const cut = key.lastIndexOf(":");
                             const id = key.slice(0, cut), dir = key.slice(cut + 1);
                             if (id)
@@ -390,7 +391,7 @@ export function DataTable(p) {
                                         e.preventDefault();
                                         p.onRowAction(row);
                                     }
-                                }, children: [selectable && _jsx("td", { role: role("gridcell"), tabIndex: grid ? i ? -1 : 0 : undefined, "data-card": "wide", children: check([ids[i]], "Select " + label + " row " + (i + 1), true) }), columns.map((c, j) => _jsx("td", { role: role("gridcell"), tabIndex: grid ? i || j || selectable ? -1 : 0 : undefined, className: c.className, "data-align": c.align, "data-card": c.card ?? (!j ? "title" : c.header === "" ? "actions" : "meta"), "data-label": typeof c.header === "string" ? c.header : undefined, children: c.cell(row) }, c.id))] }, ids[i])) })] }) }), p.totalPages > 1 && _jsx("span", { className: "rd-control-host", children: _jsx(Pagination, { label: label + " pages", total: p.totalPages, page: page, onChange: p.onPageChange }) })] });
+                                }, children: [selectable && _jsx("td", { role: role("gridcell"), tabIndex: grid ? i ? -1 : 0 : undefined, "data-card": "wide", children: check([ids[i]], "Select " + label + " row " + (i + 1), true) }), columns.map((c, j) => _jsx("td", { role: role("gridcell"), tabIndex: grid ? i || j || selectable ? -1 : 0 : undefined, className: c.className, "data-align": c.align, "data-card": c.card ?? (!j ? "title" : c.header === "" ? "actions" : "meta"), "data-label": typeof c.header === "string" ? c.header : undefined, children: c.cell(row) }, c.id))] }, ids[i])) })] }) }), (p.totalPages == null ? page > 1 || !!p.hasNext : p.totalPages > 1) && _jsx("span", { className: "rd-control-host", children: _jsx(Pagination, { label: label + " pages", total: p.totalPages, hasNext: p.hasNext, page: page, onChange: p.onPageChange }) })] });
 }
 // The drawing comes from icons.js in both forms.
 function Glyph({ name, size, className }) {

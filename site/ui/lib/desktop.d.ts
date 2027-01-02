@@ -74,7 +74,7 @@ export function tabPanel(id: string, value: string): { id: string, role: 'tabpan
  * the bar of a page draws the line of the header for 'line' alone.
  * An item with a `glyph` has its icon before the label. Where the bar has no room, the select includes counts and reasons. Start with an enabled value.
  */
-export function pageTabs<const T extends string>(label: string, items: readonly (Segment<T> & { count?: number, disabled?: boolean, reason?: string })[], value: T, onChange?: ChangeHandler<T>, options?: { panel?: HTMLElement | string, look?: 'pills' | 'line' }): HTMLDivElement & {
+export function pageTabs<const T extends string>(label: string, items: readonly (Segment<T> & { count?: number | null, disabled?: boolean, reason?: string })[], value: T, onChange?: ChangeHandler<T>, options?: { panel?: HTMLElement | string, look?: 'pills' | 'line', /** The room of a count in digits, kept from the start: a count given as null until it comes moves no tab when it arrives. */ countDigits?: number }): HTMLDivElement & {
   setValue(next: T): void
   dispose(): void
 }

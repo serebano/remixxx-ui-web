@@ -44,7 +44,7 @@ type Options<Item = Choice> = {
 /** `glyph`: an icon before the label. The select that stands for tabs without room shows the labels alone. */
 /** `only`: the segment shows its icon alone, and its label is its name and its tooltip. It needs a `glyph`. */
 type TabState = {
-    count?: number;
+    count?: number | null;
     disabled?: boolean;
     reason?: string;
 };
@@ -77,7 +77,9 @@ export declare function FilterSelect({ label, value, options, all, onChange, ali
     fit?: boolean;
 }): import("react").JSX.Element;
 /** `panel`: the ID of the element the tabs change. Spread `tabPanel(id, value)` of `@remixxx/ui` on it. */
-export declare function PageTabs({ label, value, options, onChange, panel, look, tone }: Options<Tab & TabState> & {
+export declare function PageTabs({ label, value, options, onChange, panel, look, tone, countDigits }: Options<Tab & TabState> & {
+    /** The room of a count in digits, kept from the start: a count that comes late, given as null until then, moves no tab. */
+    countDigits?: number;
     /** 'accent': the chosen tab has the fill of the main button, as the period of a page of figures. */
     tone?: 'accent';
     panel?: string;
@@ -144,9 +146,13 @@ export type DataTableProps<T> = {
     rowActionLabel?: string | ((row: T) => string);
     selected?: ReadonlySet<string>;
     onSelectedChange?(ids: Set<string>): void;
-    total: number;
+    /** null: not known (yet, or its reading failed). The rows are shown all the same, with a dash in the place of the number. */
+    total: number | null;
     page: number;
-    totalPages: number;
+    /** null: not known. The table then pages with the two arrows, and `hasNext` says whether a page follows. */
+    totalPages: number | null;
+    /** Without `totalPages`: whether a page follows this one. */
+    hasNext?: boolean;
     onPageChange(page: number): void;
     toolbar?: ReactNode;
     bulk?: ReactNode;

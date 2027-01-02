@@ -81,7 +81,8 @@ function make(self) {
     if (!row || row === focused || row.parentNode !== sizer) return
     kept = { key: row.id.slice(self.id.length + 1), at: [...row.querySelectorAll(CONTROLS)].indexOf(focused), name: nameOf(focused), was: focused }
   }
-  const cache = new Map, observed = new Map
+  // `measured`: the heights by the key of their row, beside the store that has them by index.
+  const cache = new Map, observed = new Map, measured = new Map
   const estimate = () => self.props.rowHeight
   const offset = (i, rh = estimate()) => H ? H.offset(i, rh) : i * rh
   const size = (i, rh = estimate()) => H && H.get(i) >= 0 ? H.get(i) : rh
@@ -149,6 +150,7 @@ function make(self) {
     if (p.active !== s.activeProp) s.active = s.activeProp = p.active
     if (!p.measured !== !H) {
       H = p.measured ? heightStore() : null
+      measured.clear()
       H?.splice(0, 0, s.n)
       learn(p, 0, s.n)
     }
@@ -232,6 +234,8 @@ function make(self) {
       if (H && i < s.n && Math.abs(H.get(i) - height) > .01) {
         if (i < anchor) grown += height - size(i)
         H.set(i, height)
+        // By its key too: after a new order each row has its height where it went.
+        measured.set(target.id.slice(self.id.length + 1), height)
         changed = true
       }
       if (p.overflow === 'scroll' && box.inlineSize > s.wide) { s.wide = box.inlineSize; wider = true }
@@ -483,6 +487,19 @@ function make(self) {
         const first = indexAt(s.top), key = keyAt(first), past = s.top - offset(first), active = valid(s.active) ? keyAt(s.active) : undefined
         keep()
         cache.clear()
+        // Measured heights go with their rows: a row of two lines is as high at its new index, so the place of the first
+        // row in view is right at once, and not only after the rows above it were drawn and measured again.
+        if (H) {
+          H = heightStore()
+          H.splice(0, 0, s.n)
+          learn(p, 0, s.n)
+          for (const [name, height] of measured) {
+            const i = indexOf(name)
+            if (i >= 0 && i < s.n) H.set(i, height)
+            else measured.delete(name)
+          }
+          s.total = offset(s.n)
+        }
         const to = key === undefined ? -1 : indexOf(key)
         if (to >= 0 && to < s.n && to !== first) { s.top = Math.max(0, offset(to) + past); settle() }
         // The row with the focus stays drawn, wherever it went.

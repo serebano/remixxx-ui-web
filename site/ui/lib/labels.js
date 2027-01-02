@@ -10,6 +10,7 @@ const english = {
   previousPage: 'Previous page',
   nextPage: 'Next page',
   pageOf: (page, total) => 'Page ' + page + ' of ' + total,
+  page: page => 'Page ' + page,
   stop: 'Stop',
   stopping: 'Stopping…',
   progressOf: (done, total, unit) => done + ' of ' + total + (unit ? ' ' + unit : ''),

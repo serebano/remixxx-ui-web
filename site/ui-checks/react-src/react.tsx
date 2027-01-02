@@ -99,7 +99,7 @@ type Choice = { id: string; label: string };
 type Options<Item = Choice> = { label: string; value: string; options: readonly (string | Item)[]; onChange(value: string): void };
 /** `glyph`: an icon before the label. The select that stands for tabs without room shows the labels alone. */
 /** `only`: the segment shows its icon alone, and its label is its name and its tooltip. It needs a `glyph`. */
-type TabState = { count?: number; disabled?: boolean; reason?: string };
+type TabState = { /** null: still to come. With `countDigits` its room is kept. */ count?: number | null; disabled?: boolean; reason?: string };
 type Tab = Choice & { glyph?: IconName; only?: boolean };
 function choices(options: Options<Tab>["options"]): Items {
   return options.map(o => typeof o === "string" ? { label:o, value:o } : { ...o, value:o.id, only:o.only && !!o.glyph });
@@ -214,8 +214,8 @@ function walk(event: KeyboardEvent<HTMLDivElement>) {
 
 // The buttons of PageTabs and Segments, with the markup of segmented(). Each keeps its element by its value.
 // The focus stays in the bar when its button leaves. With `follow` it goes along with the choice.
-function Bar({ label, items, value, onPress, panel, follow, root, tone, track, pills }: {
-  label: string; items: Items; value: string; onPress(value: string): void; panel?: string; follow?: boolean; root?: RefObject<HTMLDivElement | null>; tone?: 'accent'; track?: boolean; pills?: boolean;
+function Bar({ label, items, value, onPress, panel, follow, root, tone, track, pills, room }: {
+  label: string; items: Items; value: string; onPress(value: string): void; panel?: string; follow?: boolean; root?: RefObject<HTMLDivElement | null>; tone?: 'accent'; track?: boolean; pills?: boolean; room?: boolean;
 }) {
   const own = useRef<HTMLDivElement>(null), bar = root ?? own;
   const active = items.findIndex(item => item.value === value);
@@ -237,12 +237,14 @@ function Bar({ label, items, value, onPress, panel, follow, root, tone, track, p
       title={(item.disabled && item.reason) || (item.only ? item.label : undefined)} data-component="Button" data-tone="ghost" data-size="normal"
       tabIndex={i === stop ? 0 : -1} onClick={() => onPress(item.value)}
       {...(panel ? { role: "tab", id: ui.tabPanel(panel, item.value)["aria-labelledby"], "aria-controls": panel, "aria-selected": i === active } : { "aria-pressed": i === active })}>
-      {item.glyph && <Glyph name={item.glyph} size={16} />}{item.only ? null : item.label}{item.count != null && <span className="rd-tab-count">{item.count}</span>}</button>)}
+      {item.glyph && <Glyph name={item.glyph} size={16} />}{item.only ? null : item.label}{item.count != null ? <span className="rd-tab-count">{item.count}</span> : room && item.count === null ? <span className="rd-tab-count" data-pending="" aria-hidden="true" /> : null}</button>)}
   </div>;
 }
 
 /** `panel`: the ID of the element the tabs change. Spread `tabPanel(id, value)` of `@remixxx/ui` on it. */
-export function PageTabs({ label, value, options, onChange, panel, look, tone }: Options<Tab & TabState> & {
+export function PageTabs({ label, value, options, onChange, panel, look, tone, countDigits }: Options<Tab & TabState> & {
+  /** The room of a count in digits, kept from the start: a count that comes late, given as null until then, moves no tab. */
+  countDigits?: number;
   /** 'accent': the chosen tab has the fill of the main button, as the period of a page of figures. */
   tone?: 'accent';
   panel?: string;
@@ -274,8 +276,8 @@ export function PageTabs({ label, value, options, onChange, panel, look, tone }:
     observer.observe(tabs);
     return () => observer.disconnect();
   }, []);
-  return <span className="rd-control-host"><div ref={root} className="rd-page-tabs" data-component="PageTabs" data-look={look}>
-    <Bar root={bar} label={label} items={items} value={shown} onPress={choose} panel={panel} tone={tone} follow />
+  return <span className="rd-control-host"><div ref={root} className="rd-page-tabs" data-component="PageTabs" data-look={look} style={countDigits ? { "--rd-count-room": countDigits + "ch" } as CSSProperties : undefined}>
+    <Bar root={bar} label={label} items={items} value={shown} onPress={choose} panel={panel} tone={tone} room={!!countDigits} follow />
     <Picker label={label} items={items} value={shown} onChange={input => choose(input.value)} />
   </div></span>;
 }
@@ -414,7 +416,12 @@ export type DataTableProps<T> = {
   /** What a press on a row does, as its tooltip and its description for a screen reader: 'Open the full request record'. With onRowAction. */
   rowActionLabel?: string | ((row: T) => string);
   selected?: ReadonlySet<string>; onSelectedChange?(ids: Set<string>): void;
-  total: number; page: number; totalPages: number; onPageChange(page: number): void;
+  /** null: not known (yet, or its reading failed). The rows are shown all the same, with a dash in the place of the number. */
+  total: number | null; page: number;
+  /** null: not known. The table then pages with the two arrows, and `hasNext` says whether a page follows. */
+  totalPages: number | null;
+  /** Without `totalPages`: whether a page follows this one. */
+  hasNext?: boolean; onPageChange(page: number): void;
   toolbar?: ReactNode; bulk?: ReactNode; empty: ReactNode; pending?: boolean;
   minWidth?: string; size?: "sm" | "md";
   /**
@@ -487,11 +494,12 @@ export function DataTable<T>(p: DataTableProps<T>) {
   const choices = useMemo(() => columns.filter(c => c.sortable && sortable).flatMap(c => [
     { id: c.id + ":desc", label: (typeof c.header === "string" ? c.header : c.id) + " ↓" }, { id: c.id + ":asc", label: (typeof c.header === "string" ? c.header : c.id) + " ↑" }
   ]), [columns, sortable]);
-  const page = Math.min(p.totalPages, Math.max(1, Math.floor(p.page)));
+  const page = Math.min(p.totalPages ?? Infinity, Math.max(1, Math.floor(p.page)));
   return <section ref={keys.section} className="r-panel rd-stack rd-data" aria-busy={p.pending} data-size={p.size}>
     <div className="rd-line">
       {selected?.size ? <div className="rd-line">{selected.size} selected {p.bulk}</div> :
-        <span>{p.total.toLocaleString("en-US")} {p.total === 1 ? noun.replace(/([a-z])s\b/, "$1") : noun}</span>}
+        // The number has a room of its own, so the one that comes late stands where the dash stood and moves nothing.
+        <span className="rd-total" data-total={p.total == null ? "unknown" : undefined}><span className="rd-total-number">{p.total == null ? "—" : p.total.toLocaleString("en-US")}</span> {p.total === 1 ? noun.replace(/([a-z])s\b/, "$1") : noun}</span>}
       <div className="rd-actions">{p.toolbar}</div>
     </div>
     <div className="rd-mobile">
@@ -531,7 +539,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
         </tr>)}</tbody>
       </table>
     </div>}
-    {p.totalPages > 1 && <span className="rd-control-host"><Pagination label={label + " pages"} total={p.totalPages} page={page} onChange={p.onPageChange} /></span>}
+    {(p.totalPages == null ? page > 1 || !!p.hasNext : p.totalPages > 1) && <span className="rd-control-host"><Pagination label={label + " pages"} total={p.totalPages} hasNext={p.hasNext} page={page} onChange={p.onPageChange} /></span>}
   </section>;
 }
 
