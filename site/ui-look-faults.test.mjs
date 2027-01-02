@@ -67,3 +67,14 @@ test('a label that stands alone in a menu begins with a capital: the note beside
   assert.match(readFileSync(new URL('./ui/lib/agent-labels.js', import.meta.url), 'utf8'), /\n  default: 'Default',\n/)
   assert.match(readFileSync(new URL('./ui/lib/agent-choices.js', import.meta.url), 'utf8'), /add\(e\.id, e\.name, undefined, \{ note: e\.id === m\.default_effort \? text\(p, 'default'\) : undefined \}\)/, 'the name the consumer gives is passed as it is')
 })
+
+test('a coloured state keeps its room: the list beside a detail, and a row of choices', () => {
+  const panes = css('list-detail.css'), inputs = css('inputs.css')
+  assert.match(panes, /\.rx2 \.ui-list-detail-list \{ margin-inline: -12px; padding-inline: 12px \}/, 'the list scrolls, so it has room of its own on both sides')
+  assert.match(panes, /\.rx2 \.ui-list-detail\[data-open\] \.ui-list-detail-list \{ margin-inline-end: calc\(var\(--ui-list-detail-gap, 12px\) - 4px\) \}/, 'and ends before the line')
+  assert.match(inputs, /\n\.ri-choices \{ display: grid; gap: 2px \}/, 'a row of choices does not reach out of its column')
+  assert.match(inputs, /\.ri-control \.ri-choice \{ display: flex; align-items: flex-start; gap: 9px; padding: 8px 12px; border-radius: 8px;/)
+  assert.match(inputs, /\.ri-choices:not\(\[data-grouped\]\) \.ri-choice:has\(> \.ri-radio:checked\) \{ background: var\(--ri-hover\) \}/, 'the chosen row has the fill of the row under the pointer')
+  assert.match(inputs, /\.ri-choices:not\(\[data-grouped\]\) \.ri-choice:has\(> \.ri-radio:focus-visible\) \{ outline: 2px solid/)
+  for (const name of ['state-room.mjs', 'pane-gap.mjs']) assert.ok(readFileSync(new URL('./ui-checks/' + name, import.meta.url), 'utf8').includes('getBoundingClientRect'), name)
+})

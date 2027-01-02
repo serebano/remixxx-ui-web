@@ -4,9 +4,11 @@
 .rx2 .ui-list-detail-panes { display: grid; grid-template-columns: minmax(0, 1fr) 0fr; block-size: 100%; min-block-size: 0; transition: grid-template-columns .16s ease-out }
 .rx2 .ui-list-detail[data-open] > .ui-list-detail-panes { grid-template-columns: var(--ui-list-detail-list, 320px) minmax(0, 1fr) }
 .rx2 .ui-list-detail-list { grid-area: 1 / 1; min-inline-size: 0; min-block-size: 0; overflow: auto; overscroll-behavior: contain }
-/* Beside the detail the list ends before the line, its scroll bar included: no row, fill, ring or button of it touches the line.
-   --ui-list-detail-gap sets another room; 0 for a page that keeps its own. */
-.rx2 .ui-list-detail[data-open] .ui-list-detail-list { margin-inline-end: var(--ui-list-detail-gap, 12px) }
+/* The list scrolls, so it clips: it has 12 of room of its own on both sides, taken from outside, so that the fill, the ring and
+   the corners of a row that reaches out of its column are whole, 4 from the edge. Beside the detail it ends before the line,
+   its scroll bar included: a chosen row is 12 from the line. --ui-list-detail-gap sets another room at the line. */
+.rx2 .ui-list-detail-list { margin-inline: -12px; padding-inline: 12px }
+.rx2 .ui-list-detail[data-open] .ui-list-detail-list { margin-inline-end: calc(var(--ui-list-detail-gap, 12px) - 4px) }
 .rx2 .ui-list-detail-detail { grid-area: 1 / 2; display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; border-inline-start: 1px solid var(--ui-stroke); background: var(--rx-bg) }
 .rx2 .ui-list-detail-body { flex: 1; min-block-size: 0; overflow: auto; overscroll-behavior: contain }
 /* Back is for the narrow place alone: beside the list, the list itself is the way back. */
@@ -16,7 +18,7 @@
 @container ui-list-detail (max-width: 899.98px) {
   /* The detail takes the whole place. The list stays laid out under it, unseen and out of reach, so it keeps its scrolling. */
   .rx2 .ui-list-detail[data-open] > .ui-list-detail-panes { grid-template-columns: minmax(0, 1fr); transition: none }
-  .rx2 .ui-list-detail[data-open] .ui-list-detail-list { visibility: hidden; margin-inline-end: 0 }
+  .rx2 .ui-list-detail[data-open] .ui-list-detail-list { visibility: hidden; margin-inline-end: -12px }
   .rx2 .ui-list-detail[data-open] .ui-list-detail-detail { grid-area: 1 / 1; border-inline-start: 0 }
   .rx2 .ui-list-detail[data-open] .ui-list-detail-bar { display: flex }
 }

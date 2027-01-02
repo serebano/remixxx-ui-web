@@ -11,6 +11,7 @@ import { serve } from './lib-checks.mjs'
 const PAGES = ['playground', 'examples', 'buttons', 'forms', 'navigation', 'panels', 'menus', 'feedback', 'chat', 'composer', 'code', 'workspace-kit', 'monitoring', 'collections', 'runs', 'controls', 'wizard']
 const STATES = '[aria-selected=true], [aria-current]:not([aria-current=false]), [data-selected], [data-current], [aria-checked=true], [aria-pressed=true], [data-active], label:has(> input:checked)'
 /** Parts whose chosen state is a fill over the whole width by design: a row of a table under its heads, a line of code. */
+// A segmented control that scrolls in a narrow bar has no edge of its own: its first segment begins where it begins.
 const WHOLE = /^(ui-col-row|ui-virtual-row|ui-code-line|ui-log-row|rd-|r-switch|ui-review-row|ui-diff)/
 
 function measure(selector) {
@@ -28,7 +29,7 @@ function measure(selector) {
       const p = parent.getBoundingClientRect(), left = p.left + parent.clientLeft, right = left + parent.clientWidth, scrolls = /auto|scroll/.test(getComputedStyle(parent).overflowY + getComputedStyle(parent).overflowX)
       const start = box.left - left, end = right - box.right
       if (start < -.5 || end < -.5) { found('cut'); out.at(-1).detail = Math.round(Math.min(start, end) * 10) / 10 + ' px in ' + (String(parent.className).split(' ')[0] || parent.localName) }
-      else if (scrolls && (start < 3.5 || end < 3.5)) { found('edge'); out.at(-1).detail = Math.round(Math.min(start, end) * 10) / 10 + ' px in ' + (String(parent.className).split(' ')[0] || parent.localName) }
+      else if (scrolls && !parent.matches('.r-segments') && (start < 3.5 || end < 3.5)) { found('edge'); out.at(-1).detail = Math.round(Math.min(start, end) * 10) / 10 + ' px in ' + (String(parent.className).split(' ')[0] || parent.localName) }
     }
     // The first thing drawn inside it, from the start of its fill.
     let first = Infinity
