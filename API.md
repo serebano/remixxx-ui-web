@@ -1,6 +1,6 @@
 # Public API
 
-Version 2.156.0 · build 238 · 189 entry points
+Version 2.157.0 · build 239 · 190 entry points
 
 Use the import names in the first column. Follow the declaration links for props, callbacks and keyboard behavior. See the [component guide](site/ui/lib/README.md) for examples.
 
@@ -61,6 +61,7 @@ Use the import names in the first column. Follow the declaration links for props
 | `@remixxx/ui/icons-more` | [icons-more.js](site/ui/lib/icons-more.js) | [icons-more.d.ts](site/ui/lib/icons-more.d.ts) |
 | `@remixxx/ui/shell-types` | Types only | [shell-types.d.ts](site/ui/lib/shell-types.d.ts) |
 | `@remixxx/ui/react-shell` | [react-shell.js](site/ui/lib/react-shell.js) | [react-shell.d.ts](site/ui/lib/react-shell.d.ts) |
+| `@remixxx/ui/composed` | [composed.js](site/ui/lib/composed.js) | [composed.d.ts](site/ui/lib/composed.d.ts) |
 | `@remixxx/ui/labels` | [labels.js](site/ui/lib/labels.js) | [labels.d.ts](site/ui/lib/labels.d.ts) |
 | `@remixxx/ui/held-key` | [held-key.js](site/ui/lib/held-key.js) | [held-key.d.ts](site/ui/lib/held-key.d.ts) |
 | `@remixxx/ui/dialog` | [dialog.js](site/ui/lib/dialog.js) | [dialog.d.ts](site/ui/lib/dialog.d.ts) |

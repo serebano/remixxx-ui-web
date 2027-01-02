@@ -5,6 +5,7 @@ import { dom } from './core.js'
 import { glyph } from './glyph.js'
 import { searchField } from './menu-search.js'
 import { actionData, spin, typedOf } from './spinner.js'
+import { composed } from './composed.js'
 import { dragged } from './held-key.js'
 import { labels } from './labels.js'
 
@@ -506,7 +507,10 @@ export function make(self) {
     },
     scrolled(event) { cut(+event.currentTarget.dataset.level) },
     context(event) { event.preventDefault() },
-    typed(event) {
+    typed(event) { field.onInput(event) },
+    typedStart() { field.onCompositionStart() },
+    typedEnd(event) { field.onCompositionEnd(event) },
+    typedNow(event) {
       const text = event.target.value, d = where(event.target).d
       e.query[d] = lower(text.trim())
       fresh = d
@@ -604,6 +608,8 @@ export function make(self) {
       }
     },
   }
+  // The field of a search: a composed text is searched when it is whole, once.
+  const field = composed(event => e.typedNow(event))
   return e
 }
 
@@ -694,7 +700,7 @@ function surface(h, self, m, entries, d, rows, label, busy, key, ground) {
     key, id, className: 'ui-menu', role: 'menu', tabIndex: -1, 'aria-label': label, 'aria-describedby': notes.join(' ') || undefined, 'aria-busy': busy != null ? 'true' : undefined,
     'data-level': String(d), 'data-ground': ground === 'solid' ? 'solid' : undefined, 'data-search': search ? search.line === 'flush' ? 'flush' : search.line === false ? 'plain' : '' : undefined, 'data-switches': rows.some(x => x.switch !== undefined) ? '' : undefined, 'data-layout': bar ? 'bar' : undefined, 'aria-orientation': bar ? 'horizontal' : undefined, onScroll: e.scrolled, onPointerLeave: e.left,
   },
-    search ? searchField(h, { role: 'searchbox', 'aria-label': search.label || search.placeholder, placeholder: search.placeholder, 'aria-controls': id, tabIndex: 0, onChange: e.typed }) : null,
+    search ? searchField(h, { role: 'searchbox', 'aria-label': search.label || search.placeholder, placeholder: search.placeholder, 'aria-controls': id, tabIndex: 0, onChange: e.typed, onCompositionStart: e.typedStart, onCompositionEnd: e.typedEnd }) : null,
     body,
     busy != null ? h('div', { key: 'busy', className: 'ui-menu-note', 'aria-hidden': 'true' }, h('span', { className: 'ui-menu-spin' }), busy) : null,
     search && !rows.length && busy == null ? h('div', { key: 'none', className: 'ui-menu-note', 'aria-hidden': 'true' }, search.empty) : null)

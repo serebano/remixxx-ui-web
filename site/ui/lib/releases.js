@@ -1,5 +1,30 @@
 export const releases = [
   {
+    "version": "2.157.0",
+    "build": 239,
+    "date": "2027-01-02",
+    "changes": [
+      {
+        "kind": "updated",
+        "page": "forms",
+        "component": "Search",
+        "summary": "A text that is composed (Chinese, Japanese, Korean, a letter with its accent) is reported once, at its end, and nothing goes out on the way. The Enter that ends a composition does not submit, and a value of the host is not written into a text that is being composed. The same for the plain search field, the field of a menu, searchPicker and combobox, with composed of @remixxx/ui/composed."
+      },
+      {
+        "kind": "updated",
+        "page": "collections",
+        "component": "VirtualList",
+        "summary": "A control inside a row that is drawn again keeps the focus: the same control of the same row, by its typed action or name, else by its place. New moved(indexOf) for another order of the rows: the first row in view stays with the part that was scrolled past, the active row is reported at its new index, and nothing jumps to the top."
+      },
+      {
+        "kind": "updated",
+        "page": "chat",
+        "component": "AgentField",
+        "summary": "The note beside the default effort reads Default, with a capital, as every label that stands alone in a menu. A name the consumer gives is shown as it is given."
+      }
+    ]
+  },
+  {
     "version": "2.156.0",
     "build": 238,
     "date": "2027-01-02",

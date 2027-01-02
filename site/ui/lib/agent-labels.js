@@ -74,7 +74,7 @@ const english = {
   withoutAsking: 'Without asking',
   addAFile: 'Add a file…',
   addAPicture: 'Add a picture…',
-  default: 'default',
+  default: 'Default',
   permissionsNote: 'Writing outside the copy and using the network always ask.',
   usage: 'Usage',
   contextDefault: 'Default',

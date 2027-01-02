@@ -63,6 +63,10 @@ function heightStore() {
   }
 }
 
+const CONTROLS = 'a[href], button, input, select, textarea, [tabindex]'
+/** What tells one control of a row from another, when the row says it: its typed action, else its name. */
+const nameOf = control => control.getAttribute('data-action') || control.getAttribute('aria-label') || ''
+
 function make(self) {
   const start = self.props
   const s = {
@@ -70,7 +74,13 @@ function make(self) {
     head: 0, trimmed: start.trimmed || 0, active: start.active, activeProp: start.active, shown: start.active, focus: -1, selFrom: -1, selTo: -1, pick: -1, rows: [],
   }
   let H = null, el = null, sizer = null, observer = null, write = false, goal = null, atEnd = true, put = 0, frame = 0, rangeFrame = 0, seenFrom = -1, seenTo = -1
-  let typed = '', typedAt = 0, turn = 0, grab = false, input = -1e9, cap = 0, held = null
+  let typed = '', typedAt = 0, turn = 0, grab = false, input = -1e9, cap = 0, held = null, kept = null
+  // The control inside a row that has the focus, before its row is drawn again: by the key of the row, and by its name or its place among the controls.
+  const keep = () => {
+    const focused = el?.ownerDocument.activeElement, row = focused?.closest?.('.ui-virtual-row')
+    if (!row || row === focused || row.parentNode !== sizer) return
+    kept = { key: row.id.slice(self.id.length + 1), at: [...row.querySelectorAll(CONTROLS)].indexOf(focused), name: nameOf(focused), was: focused }
+  }
   const cache = new Map, observed = new Map
   const estimate = () => self.props.rowHeight
   const offset = (i, rh = estimate()) => H ? H.offset(i, rh) : i * rh
@@ -417,6 +427,16 @@ function make(self) {
     commit() {
       if (!el) return
       const p = self.props
+      // A control inside a row that was drawn again, or that moved with its row: the focus goes to the same control of the same row.
+      if (kept) {
+        const { key, at, name, was } = kept
+        kept = null
+        if (!was.isConnected || !el.contains(el.ownerDocument.activeElement)) {
+          const row = el.ownerDocument.getElementById(self.id + '-' + key), all = row ? [...row.querySelectorAll(CONTROLS)] : []
+          const next = (name && all.find(control => nameOf(control) === name)) || all[at]
+          if (next) { next.focus({ preventScroll: true }); s.focus = +row.dataset.index }
+        }
+      }
       if (!cap && s.total > 1e6 && s.view) {
         const probe = el.ownerDocument.createElement('div')
         probe.style.cssText = 'position:absolute;top:0;width:1px;height:999999999px'
@@ -456,7 +476,25 @@ function make(self) {
       }
     },
     handle: {
+      moved(indexOf) {
+        if (!el) return
+        const p = self.props, keyAt = index => sizer.querySelector('[data-index="' + index + '"]')?.id.slice(self.id.length + 1)
+        // The first row in view, and how far it is scrolled past: it is there again after the new order.
+        const first = indexAt(s.top), key = keyAt(first), past = s.top - offset(first), active = valid(s.active) ? keyAt(s.active) : undefined
+        keep()
+        cache.clear()
+        const to = key === undefined ? -1 : indexOf(key)
+        if (to >= 0 && to < s.n && to !== first) { s.top = Math.max(0, offset(to) + past); settle() }
+        // The row with the focus stays drawn, wherever it went.
+        if (kept) { const now = indexOf(kept.key); if (now >= 0) s.focus = now }
+        if (active !== undefined) {
+          const now = indexOf(active)
+          if (now >= 0 && now !== s.active) { s.active = s.shown = now; p.onActiveChange?.(now) }
+        }
+        self.render()
+      },
       splice(index, removed, added) {
+        keep()
         if (edit(index, removed, added)) self.props.onActiveChange?.(s.active)
         // Several calls in one frame give one update.
         const view = el?.ownerDocument.defaultView
@@ -464,6 +502,7 @@ function make(self) {
         else if (!frame) frame = view.requestAnimationFrame(() => { frame = 0; self.render() })
       },
       refresh(first, last = first) {
+        keep()
         // After a splice in this frame the indexes of the last render name other rows: all shown rows are asked again.
         let shown = first === undefined || frame > 0
         if (shown) cache.clear()

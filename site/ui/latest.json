@@ -1,22 +1,28 @@
 {
   "name": "@remixxx/ui",
-  "version": "2.156.0",
-  "build": 238,
+  "version": "2.157.0",
+  "build": 239,
   "date": "2027-01-02",
-  "package": "https://ui.remi.xxx/remixxx-ui-2.156.0.tgz",
+  "package": "https://ui.remi.xxx/remixxx-ui-2.157.0.tgz",
   "changelog": "https://ui.remi.xxx/#changelog",
   "changes": [
     {
       "kind": "updated",
-      "page": "controls",
-      "component": "ActionBar",
-      "summary": "A button that starts to work keeps its width: the mark takes the place of its picture, or stands over its words, which keep their room unseen. A reason that appears moves neither the buttons nor their group. Before, the button grew by 20 px and the group moved."
+      "page": "forms",
+      "component": "Search",
+      "summary": "A text that is composed (Chinese, Japanese, Korean, a letter with its accent) is reported once, at its end, and nothing goes out on the way. The Enter that ends a composition does not submit, and a value of the host is not written into a text that is being composed. The same for the plain search field, the field of a menu, searchPicker and combobox, with composed of @remixxx/ui/composed."
     },
     {
       "kind": "updated",
-      "page": "guide",
-      "component": "Rules",
-      "summary": "The check that nothing drawn moves now covers the composer of a chat (a reply starts, a reply ends, Send held back), the line beside Send and the action bar: thirteen cases, all still."
+      "page": "collections",
+      "component": "VirtualList",
+      "summary": "A control inside a row that is drawn again keeps the focus: the same control of the same row, by its typed action or name, else by its place. New moved(indexOf) for another order of the rows: the first row in view stays with the part that was scrolled past, the active row is reported at its new index, and nothing jumps to the top."
+    },
+    {
+      "kind": "updated",
+      "page": "chat",
+      "component": "AgentField",
+      "summary": "The note beside the default effort reads Default, with a capital, as every label that stands alone in a menu. A name the consumer gives is shown as it is given."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "@remixxx/ui",
-  "version": "2.156.0",
-  "build": 238,
+  "version": "2.157.0",
+  "build": 239,
   "type": "module",
   "license": "MIT",
   "description": "A browser library with native DOM elements, ES modules, TypeScript declarations and system fonts, with optional React 19 entries.",
@@ -70,6 +70,7 @@
     "./icons-more": { "types": "./icons-more.d.ts", "default": "./icons-more.js" },
     "./shell-types": { "types": "./shell-types.d.ts" },
     "./react-shell": { "types": "./react-shell.d.ts", "default": "./react-shell.js" },
+    "./composed": { "types": "./composed.d.ts", "default": "./composed.js" },
     "./labels": { "types": "./labels.d.ts", "default": "./labels.js" },
     "./held-key": { "types": "./held-key.d.ts", "default": "./held-key.js" },
     "./dialog": { "types": "./dialog.d.ts", "default": "./dialog.js" },

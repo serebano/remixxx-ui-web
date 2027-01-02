@@ -3,6 +3,7 @@
 // One definition on core.js. Focus stays in the field and the rows are options of its list. Styles are in
 // search-picker.css.
 import { dom } from './core.js'
+import { composed } from './composed.js'
 import { glyph } from './glyph.js'
 import { searchField } from './menu-search.js'
 import { labelsFor, searchable } from './labels.js'
@@ -34,7 +35,10 @@ export function make(self) {
       if (at < 0) { const i = query.trim() ? rows.length ? 0 : -1 : rows.findIndex(item => item.id === p.value); at = i < 0 ? 0 : start + i }
       return { rows, above, below, command, more: all.length - rows.length, options, at, typed: !!query.trim() }
     },
-    type(event) {
+    type(event) { field.onInput(event) },
+    typeStart() { field.onCompositionStart() },
+    typeEnd(event) { field.onCompositionEnd(event) },
+    typeNow(event) {
       query = event.target.value
       active = undefined
       self.props.onQuery?.(query)
@@ -82,6 +86,8 @@ export function make(self) {
       self.el?.querySelector('[data-active]')?.scrollIntoView?.({ block: 'nearest' })
     },
   }
+  // A composed text is searched when it is whole, once.
+  const field = composed(event => e.typeNow(event))
   return e
 }
 
@@ -101,7 +107,7 @@ export function view(p, h, self) {
     item.id === p.value || item.current ? h('span', { key: 'c', className: 'ui-picker-check' + also('ui-menu-mark'), 'aria-hidden': 'true' }, glyph(h, 'check', menu ? 16 : 14)) : null)
   const field = {
     role: 'combobox', value: e.query, placeholder: p.placeholder, 'data-autofocus': '', 'aria-label': p.label, 'aria-autocomplete': 'list', 'aria-expanded': 'true',
-    'aria-controls': id + '-l', 'aria-activedescendant': options.length ? id + '-o' + at : undefined, onChange: e.type,
+    'aria-controls': id + '-l', 'aria-activedescendant': options.length ? id + '-o' + at : undefined, onChange: e.type, onCompositionStart: e.typeStart, onCompositionEnd: e.typeEnd,
   }
   return h('div', { ref: self.root, id: p.id, className: cls('ui-picker', p), 'data-look': menu ? 'menu' : undefined, 'data-search': !menu ? undefined : p.line === 'flush' ? 'flush' : p.line === false ? 'plain' : '', 'data-keys': e.keys ? '' : undefined, onKeyDown: e.key },
     menu ? searchField(h, field, p.busy ? spin(h, 14) : null) : h('div', { key: 'f', className: 'ui-picker-find' },

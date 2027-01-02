@@ -1,4 +1,5 @@
 import { blockSource } from './code-block.js'
+import { composed } from './composed.js'
 import { focusOnOpen } from './held-key.js'
 import { many } from './many.js'
 import { icon } from './icons.js'
@@ -116,7 +117,10 @@ export function field(name, { value = '', placeholder = '', search = false, vari
   if (autoCapitalize != null) input.setAttribute('autocapitalize', autoCapitalize)
   if (autoCorrect != null) input.setAttribute('autocorrect', autoCorrect ? 'on' : 'off')
   if (spellCheck != null) input.setAttribute('spellcheck', String(!!spellCheck))
-  input.addEventListener('input', () => onInput?.(input.value))
+  // A search says nothing while a text is composed, and reports its end once.
+  const typing = search ? composed(() => onInput?.(input.value)) : null
+  input.addEventListener('input', typing ? typing.onInput : () => onInput?.(input.value))
+  if (typing) { input.addEventListener('compositionstart', typing.onCompositionStart); input.addEventListener('compositionend', typing.onCompositionEnd) }
   return part(input, 'Field')
 }
 export function select(name, items, value, onChange, { align, fit } = {}) {

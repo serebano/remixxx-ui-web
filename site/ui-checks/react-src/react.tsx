@@ -6,6 +6,7 @@ import { glyphAttrs } from "./glyph.js";
 import { createElement, useCallback, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent, type ComponentPropsWithRef, type CSSProperties, type KeyboardEvent, type ReactElement, type ReactNode, type Ref, type RefObject } from "react";
 import { type ButtonOptions, type IconName, type StatusTone } from "./index.js";
 import { react } from "./core.js";
+import { composed, composing } from "./composed.js";
 import type { PaginationOptions } from "./surfaces.js";
 import { definition as paginationDefinition } from "./pagination.js";
 import { definition as menuDefinition, type MenuOptions } from "./menu.js";
@@ -295,9 +296,17 @@ export function FilterPills({ label, value, options, onChange }: Options<Tab>) {
 }
 
 // Text on screen is the reader's until the next render, which brings the value of the host. A caret stays where the text stays.
-function useText(value: string) {
-  const input = useRef<HTMLInputElement>(null);
-  useLayoutEffect(() => { if (input.current!.value !== value) input.current!.value = value; });
+function useText(value: string, held?: { readonly during: boolean; drop(): void }) {
+  const input = useRef<HTMLInputElement>(null), last = useRef(value);
+  useLayoutEffect(() => {
+    const replaced = last.current !== value;
+    last.current = value;
+    // A text that is being composed is left alone, because writing into the field would end the composition. A value the host
+    // changed meanwhile wins over it, and the late end of that composition is not reported.
+    if (held?.during && !replaced) return;
+    if (held?.during) held.drop();
+    if (input.current!.value !== value) input.current!.value = value;
+  });
   return input;
 }
 
@@ -317,12 +326,16 @@ type SearchProps = {
 };
 
 export function Search({ label, value, placeholder, onChange, className, isLoading, onSubmit, clearLabel, glyph }: SearchProps) {
-  const input = useText(value);
+  const report = useRef(onChange);
+  useLayoutEffect(() => { report.current = onChange; });
+  // Nothing goes out while a text is composed, and its end goes out once.
+  const typing = useMemo(() => composed<{ currentTarget: HTMLInputElement }>(event => report.current(event.currentTarget.value)), []);
+  const input = useText(value, typing);
   return searchBox(createElement, { className: ("rd-search " + (className ?? "")).trim(), "aria-busy": isLoading },
     glyph === false ? null : <Glyph name="search" size={16} />,
     <input ref={input} type="search" data-variant="default" data-component="Field" aria-label={label} placeholder={placeholder}
-      defaultValue={value} onInput={event => onChange(event.currentTarget.value)} onKeyDown={event => {
-        if (event.nativeEvent.isComposing || event.defaultPrevented) return;
+      defaultValue={value} onInput={typing.onInput} onCompositionStart={typing.onCompositionStart} onCompositionEnd={typing.onCompositionEnd} onBlur={typing.onBlur} onKeyDown={event => {
+        if (composing(event) || event.defaultPrevented) return;
         if (event.key === "Escape" && clearLabel && event.currentTarget.value) {
           event.preventDefault();
           event.stopPropagation();
@@ -334,6 +347,9 @@ export function Search({ label, value, placeholder, onChange, className, isLoadi
       }} />,
     clearLabel && value ? <Button glyph="close" tone="ghost" size="small" className="r-only" aria-label={clearLabel}
       onMouseDown={event => event.preventDefault()} onClick={() => {
+        // Also in the middle of a composition: the field is empty at once, and the end of that composition reports nothing.
+        typing.drop();
+        if (input.current) input.current.value = "";
         input.current?.focus();
         onChange("");
       }} /> : null);

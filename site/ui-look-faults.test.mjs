@@ -62,3 +62,8 @@ test('nothing drawn moves for a loading sign or a late answer: the rules that ho
   for (const name of ['area sign, then content of the same box', 'main action: idle, then busy', 'list: refresh with its rows in place', 'list: the same number of rows arrives', 'tabs: another tab is chosen', 'log: new lines arrive while it is read', 'chat composer: a reply starts', 'chat composer: a reply ends', 'chat composer: Send is held back', 'composer: a line appears beside Send', 'toolbar: a button starts to work', 'toolbar: a reason appears before the buttons']) assert.ok(check.includes("'" + name + "'"), name)
   assert.match(check, /type: 'layout-shift'/)
 })
+
+test('a label that stands alone in a menu begins with a capital: the note beside the default effort', () => {
+  assert.match(readFileSync(new URL('./ui/lib/agent-labels.js', import.meta.url), 'utf8'), /\n  default: 'Default',\n/)
+  assert.match(readFileSync(new URL('./ui/lib/agent-choices.js', import.meta.url), 'utf8'), /add\(e\.id, e\.name, undefined, \{ note: e\.id === m\.default_effort \? text\(p, 'default'\) : undefined \}\)/, 'the name the consumer gives is passed as it is')
+})
